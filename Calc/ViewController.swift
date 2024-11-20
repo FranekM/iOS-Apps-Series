@@ -41,7 +41,7 @@ class ViewController: UIViewController {
     }
     
     func operation(op: String) {
-        if calc_text.text! != "" {
+        if calc_text.text! != "" && Double(calc_text.text!) != nil {
             number1 = Double(calc_text.text!)!
             lastOp = op
             newNum = true
@@ -109,6 +109,9 @@ class ViewController: UIViewController {
         operation(op: "%")
     }
     @IBAction func logClick(_ sender: Any) {
+        if Double(calc_text.text!) == nil {
+            return
+        }
         number1 = Double(calc_text.text!)!
         if number1 <= 0 {
             calc_text.text! = "ln(x) tylko dla x>0"
@@ -146,6 +149,10 @@ class ViewController: UIViewController {
         }
     }
     @IBAction func calcClick(_ sender: Any) {
+        if Double(calc_text.text!) == nil {
+            return
+        }
+        
         number2 = Double(calc_text.text!)!
         
         if (number2 == 0 && lastOp == "/") {
