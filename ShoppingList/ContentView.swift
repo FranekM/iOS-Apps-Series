@@ -1,0 +1,43 @@
+//
+//  ContentView.swift
+//  ShoppingList
+//
+//  Created by user251348 on 11/28/24.
+//
+
+import SwiftUI
+import CoreData
+
+struct CartEntry : Identifiable {
+    var id = UUID()
+    var product: Product
+    var quantityOrdered: Int
+}
+
+class CartSharedState: ObservableObject {
+    @Published var entries: [CartEntry] = []
+}
+
+struct ContentView: View {
+    @Environment(\.managedObjectContext) private var viewContext
+    @StateObject private var cart = CartSharedState()
+
+    var body: some View {
+        TabView {
+            CategoryListView()
+                .tabItem {
+                    Label("Search products", systemImage: "magnifyingglass")
+                }
+            CartView()
+                .tabItem {
+                    Label("Your cart", systemImage: "cart")
+                }
+        }
+        .environmentObject(cart)
+    }
+}
+
+#Preview {
+    ContentView()
+        .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+}

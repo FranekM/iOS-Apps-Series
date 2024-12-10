@@ -1,0 +1,170 @@
+{
+    "Books": {
+        "1984": {
+            "isAvailable": true,
+            "quantity": 30,
+            "desc": "A chilling dystopian novel by George Orwell, written in 1949. It explores the dangers of totalitarianism and extreme political ideology in a nightmarish society.",
+            "specification": {
+                "Author": "George Orwell",
+                "Genre": "Dystopian",
+                "Published": "1949"
+            }
+        },
+        "Pride and Prejudice": {
+            "isAvailable": false,
+            "quantity": 0,
+            "desc": "A classic romantic novel by Jane Austen, set in 19th century England. The story revolves around the complex courtship of Elizabeth Bennet and Mr. Darcy, full of wit and social commentary.",
+            "specification": {
+                "Author": "Jane Austen",
+                "Genre": "Romantic",
+                "Published": "1813"
+            }
+        },
+        "The Great Gatsby": {
+            "isAvailable": true,
+            "quantity": 50,
+            "desc": "A tragic novel by F. Scott Fitzgerald, set in the Jazz Age of the 1920s. It tells the story of the mysterious and wealthy Jay Gatsby and his obsessive love for Daisy Buchanan.",
+            "specification": {
+                "Author": "F. Scott Fitzgerald",
+                "Genre": "Tragedy",
+                "Published": "1925"
+            }
+        },
+        "To Kill a Mockingbird": {
+            "isAvailable": true,
+            "quantity": 40,
+            "desc": "A compelling novel by Harper Lee exploring themes of racial injustice and moral growth in the Deep South, seen through the eyes of young Scout Finch and her father, Atticus Finch.",
+            "specification": {
+                "Author": "Harper Lee",
+                "Genre": "Southern Gothic",
+                "Published": "1960"
+            }
+        }
+    },
+    "Movies": {
+        "Inception": {
+            "isAvailable": true,
+            "quantity": 20,
+            "desc": "A mind-bending sci-fi movie directed by Christopher Nolan, released in 2010. It delves into the world of dreams and subconscious, following a skilled thief who steals corporate secrets.",
+            "specification": {
+                "Director": "Christopher Nolan",
+                "Genre": "Science Fiction",
+                "Released": "2010"
+            }
+        },
+        "The Shawshank Redemption": {
+            "isAvailable": true,
+            "quantity": 15,
+            "desc": "A powerful drama film directed by Frank Darabont, adapted from a Stephen King story. It narrates the journey of Andy Dufresne, a man sentenced to life in prison for a crime he didn't commit.",
+            "specification": {
+                "Director": "Frank Darabont",
+                "Genre": "Drama",
+                "Released": "1994"
+            }
+        },
+        "The Godfather": {
+            "isAvailable": false,
+            "quantity": 0,
+            "desc": "A classic crime film directed by Francis Ford Coppola, released in 1972. It chronicles the powerful Italian-American crime family of Don Vito Corleone and his son Michael Corleone's rise to power.",
+            "specification": {
+                "Director": "Francis Ford Coppola",
+                "Genre": "Crime",
+                "Released": "1972"
+            }
+        },
+        "The Matrix": {
+            "isAvailable": true,
+            "quantity": 25,
+            "desc": "A revolutionary sci-fi movie directed by the Wachowskis, released in 1999. It explores the concept of reality versus illusion through the eyes of Neo, a hacker who discovers the truth about his world.",
+            "specification": {
+                "Director": "Lana Wachowski, Lilly Wachowski",
+                "Genre": "Science Fiction",
+                "Released": "1999"
+            }
+        }
+    },
+    "Music Albums": {
+        "Thriller": {
+            "isAvailable": true,
+            "quantity": 30,
+            "desc": "An iconic pop album by Michael Jackson, known for its groundbreaking music videos and chart-topping hits like 'Beat It' and 'Billie Jean', making it one of the best-selling albums of all time.",
+            "specification": {
+                "Artist": "Michael Jackson",
+                "Genre": "Pop",
+                "Released": "1982"
+            }
+        },
+        "The Dark Side of the Moon": {
+            "isAvailable": false,
+            "quantity": 0,
+            "desc": "A landmark progressive rock album by Pink Floyd, celebrated for its conceptual depth and sonic experimentation. It includes iconic tracks like 'Time' and 'Money', and remains a best-seller.",
+            "specification": {
+                "Artist": "Pink Floyd",
+                "Genre": "Progressive Rock",
+                "Released": "1973"
+            }
+        },
+        "Abbey Road": {
+            "isAvailable": true,
+            "quantity": 20,
+            "desc": "A seminal rock album by The Beatles, featuring their iconic crosswalk cover. This album includes classics like 'Come Together' and 'Here Comes the Sun', marking the band's final studio recordings.",
+            "specification": {
+                "Artist": "The Beatles",
+                "Genre": "Rock",
+                "Released": "1969"
+            }
+        },
+        "Rumours": {
+            "isAvailable": true,
+            "quantity": 25,
+            "desc": "A rock album by Fleetwood Mac, acclaimed for its cohesive sound and songwriting. With hit singles like 'Go Your Own Way' and 'Dreams', it became one of the best-selling albums of all time.",
+            "specification": {
+                "Artist": "Fleetwood Mac",
+                "Genre": "Rock",
+                "Released": "1977"
+            }
+        }
+    },
+    "Art Prints": {
+        "Starry Night": {
+            "isAvailable": true,
+            "quantity": 10,
+            "desc": "An art print of Vincent van Gogh's mesmerizing 'Starry Night' painting from 1889. This work of art captures the swirling night sky over a quiet village, showcasing Van Gogh's unique style.",
+            "specification": {
+                "Artist": "Vincent van Gogh",
+                "Medium": "Oil on canvas",
+                "Year": "1889"
+            }
+        },
+        "The Persistence of Memory": {
+            "isAvailable": true,
+            "quantity": 5,
+            "desc": "An art print of Salvador Dalí's surreal 'The Persistence of Memory' from 1931. Known for its melting clocks, this painting represents the fluidity of time in a dream-like landscape.",
+            "specification": {
+                "Artist": "Salvador Dalí",
+                "Medium": "Oil on canvas",
+                "Year": "1931"
+            }
+        },
+        "Mona Lisa": {
+            "isAvailable": false,
+            "quantity": 0,
+            "desc": "An art print of Leonardo da Vinci's famous 'Mona Lisa', painted in the early 1500s. This portrait is renowned for its enigmatic expression and masterful technique, making it a timeless masterpiece.",
+            "specification": {
+                "Artist": "Leonardo da Vinci",
+                "Medium": "Oil on poplar panel",
+                "Year": "1503-1506"
+            }
+        },
+        "The Scream": {
+            "isAvailable": true,
+            "quantity": 8,
+            "desc": "An art print of Edvard Munch's haunting 'The Scream', created in 1893. This iconic work captures a figure's anguished expression against a tumultuous sky, symbolizing existential angst.",
+            "specification": {
+                "Artist": "Edvard Munch",
+                "Medium": "Oil, tempera, pastel and crayon on cardboard",
+                "Year": "1893"
+            }
+        }
+    }
+}
