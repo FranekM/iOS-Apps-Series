@@ -17,4 +17,8 @@ struct ShoppingListApp: App {
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
         }
     }
+    
+    func downloadAndSaveData() -> Void {
+        
+    }
 }

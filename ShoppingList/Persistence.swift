@@ -29,47 +29,73 @@ struct PersistenceController {
         ]
         */
         
-        var libraryCollection: [String: [String: [String: Any]]] = [:]
+        print("Attempt to get from https://localhost:3000/data")
         
-        let url = Bundle.main.url(forResource: "data", withExtension: "json")
+        var errorMsg : String = ""
         
-        do {
-            let data = try Data(contentsOf: url!)
-            if let jsonObject = try JSONSerialization.jsonObject(with: data, options: []) as? [String: [String: [String: Any]]] {
-                libraryCollection = jsonObject
-            }
-        } catch {
-            print("Error loading or parsing JSON: \(error)")
+        guard let url = URL(string: "https://localhost:3000/data") else {
+            fatalError("Invalid URL")
         }
         
-        for (catKey, catVal) in libraryCollection {
-            let cat_entity = Category(context: viewContext)
-            cat_entity.id = UUID()
-            cat_entity.name = catKey
-            for (prodKey, prodVal) in catVal {
-                let prod_entity = Product(context: viewContext)
-                prod_entity.id = UUID()
-                prod_entity.name = prodKey
-                prod_entity.category = cat_entity
-                prod_entity.desc = prodVal["desc"] as? String
-                prod_entity.quantity = Int32(prodVal["quantity"] as! Int)
-                prod_entity.isAvailable = prodVal["isAvailable"] as! Bool
-                for (key, val) in prodVal["specification"] as! [String: String] {
-                    let spec_entity = SpecificationEntry(context: viewContext)
-                    spec_entity.id = UUID()
-                    spec_entity.key = key
-                    spec_entity.value = val
-                    spec_entity.product = prod_entity
+        let task = URLSession.shared.dataTask(with: url) { data, response, error in
+            print("Hello")
+            
+            if let error = error {
+                DispatchQueue.main.async {
+                    print(error.localizedDescription)
                 }
             }
+            
+            guard let data = data else {
+                DispatchQueue.main.async {
+                    print("No data received")
+                }
+                return
+            }
+            
+            do {
+                if let jsonObject = try JSONSerialization.jsonObject(with: data, options: []) as? [String: [String: [String: Any]]] {
+                    print("json donwloaded and read succefully")
+                    
+                    for (catKey, catVal) in jsonObject {
+                        let cat_entity = Category(context: viewContext)
+                        cat_entity.id = UUID()
+                        cat_entity.name = catKey
+                        for (prodKey, prodVal) in catVal {
+                            let prod_entity = Product(context: viewContext)
+                            prod_entity.id = UUID()
+                            prod_entity.name = prodKey
+                            prod_entity.category = cat_entity
+                            prod_entity.desc = prodVal["desc"] as? String
+                            prod_entity.quantity = Int32(prodVal["quantity"] as! Int)
+                            prod_entity.isAvailable = prodVal["isAvailable"] as! Bool
+                            for (key, val) in prodVal["specification"] as! [String: String] {
+                                let spec_entity = SpecificationEntry(context: viewContext)
+                                spec_entity.id = UUID()
+                                spec_entity.key = key
+                                spec_entity.value = val
+                                spec_entity.product = prod_entity
+                            }
+                        }
+                    }
+                   
+                    do {
+                        try viewContext.save()
+                    } catch {
+                        let nsError = error as NSError
+                        fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
+                    }
+                    
+                }
+            } catch {
+                print("Error loading or parsing JSON: \(error)")
+            }
+            
+            
         }
-       
-        do {
-            try viewContext.save()
-        } catch {
-            let nsError = error as NSError
-            fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
-        }
+        
+        task.resume()
+        
         return result
     }()
 

@@ -22,7 +22,7 @@ struct ContentView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @StateObject private var cart = CartSharedState()
 
-    var body: some View {
+    var body: some View { 
         TabView {
             CategoryListView()
                 .tabItem {

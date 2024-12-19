@@ -19,6 +19,7 @@
 		A8A5AB662CF902B800A5ABC6 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A8A5AB652CF902B800A5ABC6 /* Preview Assets.xcassets */; };
 		A8A5AB682CF902B800A5ABC6 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8A5AB672CF902B800A5ABC6 /* Persistence.swift */; };
 		A8A5AB6B2CF902B800A5ABC6 /* ShoppingList.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = A8A5AB692CF902B800A5ABC6 /* ShoppingList.xcdatamodeld */; };
+		A8B44F052D13765E003E709B /* server.js in Resources */ = {isa = PBXBuildFile; fileRef = A8B44F042D13765E003E709B /* server.js */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -35,6 +36,7 @@
 		A8A5AB652CF902B800A5ABC6 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		A8A5AB672CF902B800A5ABC6 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
 		A8A5AB6A2CF902B800A5ABC6 /* ShoppingList.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = ShoppingList.xcdatamodel; sourceTree = "<group>"; };
+		A8B44F042D13765E003E709B /* server.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = server.js; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -51,6 +53,7 @@
 		A8A5AB522CF902B600A5ABC6 = {
 			isa = PBXGroup;
 			children = (
+				A8B44F032D137530003E709B /* server */,
 				A8A5AB5D2CF902B600A5ABC6 /* ShoppingList */,
 				A8A5AB5C2CF902B600A5ABC6 /* Products */,
 			);
@@ -67,7 +70,6 @@
 		A8A5AB5D2CF902B600A5ABC6 /* ShoppingList */ = {
 			isa = PBXGroup;
 			children = (
-				A84896872D076ADD008AA7B7 /* data.json */,
 				A84896892D07A2A7008AA7B7 /* CartView.swift */,
 				A848968B2D07A2EF008AA7B7 /* CategoryListView.swift */,
 				A8A5AB602CF902B600A5ABC6 /* ContentView.swift */,
@@ -90,6 +92,15 @@
 			);
 			path = "Preview Content";
 			sourceTree = "<group>";
+		};
+		A8B44F032D137530003E709B /* server */ = {
+			isa = PBXGroup;
+			children = (
+				A84896872D076ADD008AA7B7 /* data.json */,
+				A8B44F042D13765E003E709B /* server.js */,
+			);
+			path = server;
+			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXGroup section */
 
@@ -152,6 +163,7 @@
 				A8A5AB662CF902B800A5ABC6 /* Preview Assets.xcassets in Resources */,
 				A84896882D076ADD008AA7B7 /* data.json in Resources */,
 				A8A5AB632CF902B800A5ABC6 /* Assets.xcassets in Resources */,
+				A8B44F052D13765E003E709B /* server.js in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
