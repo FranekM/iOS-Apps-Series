@@ -29,48 +29,109 @@ struct PersistenceController {
     }
     
     
-    func fetchData<T: Decodable>(apiEnpoint: String, type: T.Type, updateMethod: @escaping (T) -> Void) -> Void {
+
+    
+    func updateCoreDataOrder(with entities: [OrderJSON]) {
+        let context = container.viewContext
         
-        guard let url = URL(string: "https://YOUR-SUBDOMAIN.ngrok-free.app" + apiEnpoint) else {
-            fatalError("Invalid URL")
+        do {
+            let existingOrders = try context.fetch(Order.fetchRequest())
+            let existingEntries = try context.fetch(OrderEntry.fetchRequest())
+            let existingStatuses = try context.fetch(OrderStatus.fetchRequest())
+            
+            let products = try context.fetch(Product.fetchRequest())
+            
+            let orders = entities
+            let entries = orders.flatMap { $0.orderEntries }
+            let statuses = orders.flatMap { $0.statusHistory }
+            
+            var orderMap = Dictionary(uniqueKeysWithValues: existingOrders.map { ($0.id ?? UUID(), $0) })
+            var entryMap = Dictionary(uniqueKeysWithValues: existingEntries.map { ($0.id ?? UUID(),  $0) })
+            var statusMap = Dictionary(uniqueKeysWithValues: existingStatuses.map { ($0.id ?? UUID(), $0) })
+            
+            var orderForEntry: Dictionary<UUID, Order> = Dictionary()
+            var orderForStatus: Dictionary<UUID, Order> = Dictionary()
+            
+            for order in orders {
+                if let existingOrder = orderMap[order.id] {
+                    existingOrder.customerName = order.customerName
+                    existingOrder.orderDate = order.orderDate
+                    for entry in order.orderEntries {
+                        orderForEntry[entry.id] = existingOrder
+                    }
+                    for status in order.statusHistory {
+                        orderForStatus[status.id] = existingOrder
+                    }
+                    orderMap.removeValue(forKey: order.id)
+                } else {
+                    let newOrder = Order(context: context)
+                    newOrder.id = order.id
+                    newOrder.customerName = order.customerName
+                    newOrder.orderDate = order.orderDate
+                    for entry in order.orderEntries {
+                        orderForEntry[entry.id] = newOrder
+                    }
+                    for status in order.statusHistory {
+                        orderForStatus[status.id] = newOrder
+                    }
+                }
+            }
+            
+            for (_, entry) in orderMap {
+                context.delete(entry)
+            }
+            
+            for entry in entries {
+                var product: Product
+                if let prod = products.filter({ $0.id == entry.productId }).first {
+                    product = prod
+                } else {
+                    product = Product(context: context)
+                    product.id = UUID()
+                    product.name = "unknown product"
+                }
+                if let existingEntry = entryMap[entry.id] {
+                    existingEntry.quantity = Int32(entry.quantity)
+                    existingEntry.product = product
+                    entryMap.removeValue(forKey: entry.id)
+                } else {
+                        let newEntry = OrderEntry(context: context)
+                        newEntry.id = entry.id
+                        newEntry.quantity = Int32(entry.quantity)
+                        newEntry.product = product
+                }
+            }
+            
+            for (_, entry) in entryMap {
+                context.delete(entry)
+            }
+            
+            for status in statuses {
+                if let existingStatus = statusMap[status.id] {
+                    existingStatus.date = status.date
+                    existingStatus.status = status.status.rawValue
+                    statusMap.removeValue(forKey: status.id)
+                } else {
+                    let newStatus = OrderStatus(context: context)
+                    newStatus.id = status.id
+                    newStatus.date = status.date
+                    newStatus.status = status.status.rawValue
+                }
+            }
+            
+            for (_, entry) in statusMap {
+                context.delete(entry)
+            }
+            try container.viewContext.save()
+            
+        } catch {
+            let nsError = error as NSError
+            fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
         }
-        
-        let task = URLSession.shared.dataTask(with: url) { data, response, error in
-            
-            if let error = error {
-                DispatchQueue.main.async { fatalError(error.localizedDescription) }
-            }
-            
-            guard let data = data else {
-                DispatchQueue.main.async { fatalError("No data received") }
-                return
-            }
-            
-            if let dataString = String(data: data, encoding: .utf8) {
-                print(dataString)
-            } else {
-                print("Unalbe to convert data to string")
-            }
-            
-            do {
-                let decodedEntries = try JSONDecoder().decode(type, from: data)
-                DispatchQueue.main.async { updateMethod(decodedEntries) }
-            } catch {
-                fatalError("Error loading or parsing JSON: \(error)")
-            }
-            
-        }
-        
-        task.resume()
-        
+
     }
     
-    func updateCoreDataOrder(with entries: [OrderJSON]) {
-        
-    }
-    
-    func updateCoreDataCategory(with entries: [CategoryJSON]) {
-        
+    func updateCoreDataCategory(with entities: [CategoryJSON]) {
         let context = container.viewContext
     
         do {
@@ -78,7 +139,7 @@ struct PersistenceController {
             let existingProducts = try context.fetch(Product.fetchRequest())
             let existingSpecificationEntries = try context.fetch(SpecificationEntry.fetchRequest())
             
-            let categories = entries
+            let categories = entities
             let products = categories.flatMap { $0.products }
             let speciticationEntries = products.flatMap { $0.specificationEntries }
             
@@ -158,12 +219,8 @@ struct PersistenceController {
                 context.delete(entry)
             }
             
-        } catch {
-            fatalError("Cannot fetch existing entries")
-        }
-        
-        do {
             try container.viewContext.save()
+            
         } catch {
             let nsError = error as NSError
             fatalError("Unresolved error \(nsError), \(nsError.userInfo)")

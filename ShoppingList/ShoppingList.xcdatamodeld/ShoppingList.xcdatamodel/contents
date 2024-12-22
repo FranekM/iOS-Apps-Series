@@ -8,7 +8,7 @@
     <entity name="Order" representedClassName="Order" syncable="YES" codeGenerationType="class">
         <attribute name="customerName" optional="YES" attributeType="String"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
-        <attribute name="orderData" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="orderDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <relationship name="orderEntries" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="OrderEntry" inverseName="order" inverseEntity="OrderEntry"/>
         <relationship name="statusHistory" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="OrderStatus" inverseName="order" inverseEntity="OrderStatus"/>
     </entity>

@@ -37,7 +37,28 @@ struct OrderDetailView : View {
     
     var body : some View {
         VStack {
-            Text("not yet")
+            VStack {
+                Text("Customer name: " + (order.customerName ?? "unknown customer"))
+                Text("Order placed: " + (order.orderDate?.formatted() ?? "unknown date"))
+            }
+            VStack {
+                List {
+                    ForEach(entries) { entry in
+                        let quantity: String = String(entry.quantity)
+                        let name: String = entry.product?.name ?? "unknown product"
+                        Text(quantity + " x " + name)
+                    }
+                }
+            }
+            VStack {
+                List {
+                    ForEach(statuses) { status in
+                        let statusString: String = status.status ?? "unknown status"
+                        let dateAsString: String = status.date?.formatted() ?? "unknown date"
+                        Text(dateAsString + " @ " + statusString)
+                    }
+                }
+            }
         }
     }
     

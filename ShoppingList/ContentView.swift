@@ -22,7 +22,7 @@ struct ContentView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @StateObject private var cart = CartSharedState()
 
-    var body: some View { 
+    var body: some View {
         TabView {
             CategoryListView()
                 .tabItem {
@@ -41,31 +41,36 @@ struct ContentView: View {
     }
     
     init() {
-        let persistenceController = PersistenceController.shared
-        persistenceController.fetchData(
-            apiEnpoint: "/products",
+        let ngrokEndpointUrl: String = ""
+        
+        WebRequests.shared.getNgrokEndpoint()
+        
+        WebRequests.shared.fetchData(
+            apiEnpoint: ngrokEndpointUrl + "/products",
             type: [CategoryJSON].self,
             updateMethod: { entries in
-                persistenceController.updateCoreDataCategory(with: entries)
+                PersistenceController.shared.updateCoreDataCategory(with: entries)
         })
-        persistenceController.fetchData(
-            apiEnpoint: "/orders",
+            
+        WebRequests.shared.fetchData(
+            apiEnpoint: ngrokEndpointUrl + "/orders",
             type: [OrderJSON].self,
             updateMethod: { entries in
-                persistenceController.updateCoreDataOrder(with: entries)
+                PersistenceController.shared.updateCoreDataOrder(with: entries)
         })
+        
     }
     
 }
 
-#Preview {
-    let persistenceController = PersistenceController.shared
-    persistenceController.fetchData(
-        apiEnpoint: "/products",
-        type: [CategoryJSON].self,
-        updateMethod: { entries in
-            persistenceController.updateCoreDataCategory(with: entries)
-    })
-    return ContentView()
-        .environment(\.managedObjectContext, persistenceController.container.viewContext)
-}
+//#Preview {
+//    let persistenceController = PersistenceController.shared
+//    persistenceController.fetchData(
+//        apiEnpoint: "/products",
+//        type: [CategoryJSON].self,
+//        updateMethod: { entries in
+//            persistenceController.updateCoreDataCategory(with: entries)
+//    })
+//    return ContentView()
+//        .environment(\.managedObjectContext, persistenceController.container.viewContext)
+//}
