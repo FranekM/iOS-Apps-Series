@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import CoreData
 
 @main
 struct ShoppingListApp: App {
@@ -18,7 +19,4 @@ struct ShoppingListApp: App {
         }
     }
     
-    func downloadAndSaveData() -> Void {
-        
-    }
 }

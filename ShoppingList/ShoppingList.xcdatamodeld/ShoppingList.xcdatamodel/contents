@@ -5,6 +5,25 @@
         <attribute name="name" optional="YES" attributeType="String"/>
         <relationship name="products" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Product" inverseName="category" inverseEntity="Product"/>
     </entity>
+    <entity name="Order" representedClassName="Order" syncable="YES" codeGenerationType="class">
+        <attribute name="customerName" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="orderData" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="orderEntries" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="OrderEntry" inverseName="order" inverseEntity="OrderEntry"/>
+        <relationship name="statusHistory" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="OrderStatus" inverseName="order" inverseEntity="OrderStatus"/>
+    </entity>
+    <entity name="OrderEntry" representedClassName="OrderEntry" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="quantity" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="order" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Order" inverseName="orderEntries" inverseEntity="Order"/>
+        <relationship name="product" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Product" inverseName="orderEntries" inverseEntity="Product"/>
+    </entity>
+    <entity name="OrderStatus" representedClassName="OrderStatus" syncable="YES" codeGenerationType="class">
+        <attribute name="date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="status" optional="YES" attributeType="String"/>
+        <relationship name="order" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Order" inverseName="statusHistory" inverseEntity="Order"/>
+    </entity>
     <entity name="Product" representedClassName="Product" syncable="YES" codeGenerationType="class">
         <attribute name="desc" optional="YES" attributeType="String"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
@@ -12,12 +31,13 @@
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="quantity" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
         <relationship name="category" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Category" inverseName="products" inverseEntity="Category"/>
-        <relationship name="specificationEntry" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="SpecificationEntry" inverseName="product" inverseEntity="SpecificationEntry"/>
+        <relationship name="orderEntries" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="OrderEntry" inverseName="product" inverseEntity="OrderEntry"/>
+        <relationship name="specificationEntries" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="SpecificationEntry" inverseName="product" inverseEntity="SpecificationEntry"/>
     </entity>
     <entity name="SpecificationEntry" representedClassName="SpecificationEntry" syncable="YES" codeGenerationType="class">
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="key" optional="YES" attributeType="String"/>
         <attribute name="value" optional="YES" attributeType="String"/>
-        <relationship name="product" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Product" inverseName="specificationEntry" inverseEntity="Product"/>
+        <relationship name="product" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Product" inverseName="specificationEntries" inverseEntity="Product"/>
     </entity>
 </model>

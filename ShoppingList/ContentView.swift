@@ -32,12 +32,40 @@ struct ContentView: View {
                 .tabItem {
                     Label("Your cart", systemImage: "cart")
                 }
+            OrderListView()
+                .tabItem {
+                    Label("Orders list", systemImage: "square.and.arrow.down.on.square")
+                }
         }
         .environmentObject(cart)
     }
+    
+    init() {
+        let persistenceController = PersistenceController.shared
+        persistenceController.fetchData(
+            apiEnpoint: "/products",
+            type: [CategoryJSON].self,
+            updateMethod: { entries in
+                persistenceController.updateCoreDataCategory(with: entries)
+        })
+        persistenceController.fetchData(
+            apiEnpoint: "/orders",
+            type: [OrderJSON].self,
+            updateMethod: { entries in
+                persistenceController.updateCoreDataOrder(with: entries)
+        })
+    }
+    
 }
 
 #Preview {
-    ContentView()
-        .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+    let persistenceController = PersistenceController.shared
+    persistenceController.fetchData(
+        apiEnpoint: "/products",
+        type: [CategoryJSON].self,
+        updateMethod: { entries in
+            persistenceController.updateCoreDataCategory(with: entries)
+    })
+    return ContentView()
+        .environment(\.managedObjectContext, persistenceController.container.viewContext)
 }
