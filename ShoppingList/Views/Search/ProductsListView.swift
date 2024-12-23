@@ -10,6 +10,7 @@ import SwiftUI
 struct ProductsListView: View {
     let category: Category
     @EnvironmentObject var cart: CartSharedState
+    @State var isAddProductVisible: Bool = false
     
     private var productsFetchRequest: FetchRequest<Product>
     private var products: FetchedResults<Product> {
@@ -32,6 +33,15 @@ struct ProductsListView: View {
                     Text(prod.name ?? "Unknown Product")
                 }
             }
+            HStack {
+                Button(action: {
+                    isAddProductVisible.toggle()
+                }) {
+                    Label("add new product", systemImage: "plus")
+                }
+            }.sheet(isPresented: $isAddProductVisible, content: {
+                AddProductView(category: category, isAddProductVisible: $isAddProductVisible)
+            })
         }
     }
 }

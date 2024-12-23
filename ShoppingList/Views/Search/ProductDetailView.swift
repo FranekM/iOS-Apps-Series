@@ -55,11 +55,11 @@ struct ProductDetailView: View {
                             showAlert.toggle()
                         } else {
                             cart.entries.append(
-                                CartEntry(product: product, quantityOrdered: selectedNumber)
+                                CartEntryTemp(product: product, quantity: selectedNumber)
                             )
                         }
                     }) {
-                        Text("Add to Cart")
+                        Label("Add to cart", systemImage: "cart")
                             .foregroundColor(Color.white)
                     }
                     .buttonStyle(BorderedButtonStyle())
@@ -74,7 +74,7 @@ struct ProductDetailView: View {
                             Text("OK"),
                             action: {
                                 if let index = cart.entries.firstIndex(where: { $0.product.id == product.id }) {
-                                    cart.entries[index].quantityOrdered = selectedNumber
+                                    cart.entries[index].quantity = selectedNumber
                                 }
                             }
                         ),

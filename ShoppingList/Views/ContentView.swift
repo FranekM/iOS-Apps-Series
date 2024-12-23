@@ -8,14 +8,8 @@
 import SwiftUI
 import CoreData
 
-struct CartEntry : Identifiable {
-    var id = UUID()
-    var product: Product
-    var quantityOrdered: Int
-}
-
 class CartSharedState: ObservableObject {
-    @Published var entries: [CartEntry] = []
+    @Published var entries: [CartEntryTemp] = []
 }
 
 struct ContentView: View {
@@ -42,8 +36,8 @@ struct ContentView: View {
     
 }
 
-#Preview {
-    let persistenceController = PersistenceController.shared
-    return ContentView()
-        .environment(\.managedObjectContext, persistenceController.container.viewContext)
-}
+//#Preview {
+//    let persistenceController = PersistenceController.shared
+//    return ContentView()
+//        .environment(\.managedObjectContext, persistenceController.container.viewContext)
+//}

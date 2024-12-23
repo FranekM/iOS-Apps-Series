@@ -16,19 +16,15 @@ struct CategoryListView: View {
     ) private var categories: FetchedResults<Category>
     
     var body: some View {
-        if (categories.count == 0) {
-            LoadingView()
-        } else {
-            VStack {
-                Text("Search products")
-                    .font(.title)
-                    .padding()
-                NavigationStack {
-                    List {
-                        ForEach(categories) { cat in
-                            NavigationLink(destination: ProductsListView(category: cat)) {
-                                Text(cat.name ?? "Unknown Category")
-                            }
+        VStack {
+            Text("Search products")
+                .font(.title)
+                .padding()
+            NavigationStack {
+                List {
+                    ForEach(categories) { cat in
+                        NavigationLink(destination: ProductsListView(category: cat)) {
+                            Text(cat.name ?? "Unknown Category")
                         }
                     }
                 }

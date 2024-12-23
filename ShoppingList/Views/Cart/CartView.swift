@@ -22,7 +22,7 @@ struct CartView: View {
                         HStack {
                             Text(entry.product.name ?? "unknown product")
                             Spacer()
-                            Stepper("\(entry.quantityOrdered)", value: $entry.quantityOrdered, in: 1...Int(entry.product.quantity))
+                            Stepper("\(entry.quantity)", value: $entry.quantity, in: 1...Int(entry.product.quantity))
                                 .frame(width: 130)
                         }
                         .padding()
@@ -46,30 +46,21 @@ struct CartView: View {
             }
             
             HStack {
-                Button(action: {
-                    cart.entries.removeAll()
-                }) {
-                    Text("Clear")
-                        .foregroundColor(Color.white)
+                Spacer()
+                Button(action: { cart.entries.removeAll() }) {
+                    Label("Clear", systemImage: "trash")
+                } .foregroundColor(.red)
+                    .padding()
+                Spacer()
+                Button(action: { isSheetPresent.toggle()}) {
+                    Label("Order", systemImage: "cart")
+                } .foregroundColor(.blue)
+                    .padding()
+                Spacer()
+            }   .padding()
+                .sheet(isPresented: $isSheetPresent) {
+                    ConfirmationView()
                 }
-                .buttonStyle(BorderedButtonStyle())
-                .background(Color.red)
-                .cornerRadius(10)
-                .padding()
-                
-                Button(action: {
-                    isSheetPresent.toggle()
-                }) {
-                    Text("Order now!")
-                        .foregroundColor(Color.white)
-                }
-                .buttonStyle(BorderedButtonStyle())
-                .background(Color.green)
-                .cornerRadius(10)
-                .padding()
-            }.sheet(isPresented: $isSheetPresent) {
-                ConfirmationView()
-            }
         }
     }
 }

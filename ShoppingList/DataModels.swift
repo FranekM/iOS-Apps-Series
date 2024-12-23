@@ -8,6 +8,27 @@
 import Foundation
 
 
+struct CartEntryTemp : Identifiable {
+    var id = UUID()
+    var product: Product
+    var quantity: Int
+}
+
+struct ProductTemp : Identifiable {
+    var id: UUID = UUID()
+    var name: String = ""
+    var desc: String = ""
+    var isAvailable: Bool = false
+    var quantity: Int32 = 0
+    var specifications: [SpecificationEntryTemp] = []
+}
+
+struct SpecificationEntryTemp : Identifiable {
+    var id: UUID = UUID()
+    var key: String = ""
+    var value: String = ""
+}
+
 struct CategoryJSON : Codable {
 
     var id: UUID

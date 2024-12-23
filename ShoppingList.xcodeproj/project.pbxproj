@@ -7,14 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A81AD9DF2D15D843002E0358 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A81AD9DE2D15D843002E0358 /* LoadingView.swift */; };
-		A81AD9E12D15E002002E0358 /* DataModelJSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = A81AD9E02D15E002002E0358 /* DataModelJSON.swift */; };
+		A81AD9E12D15E002002E0358 /* DataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A81AD9E02D15E002002E0358 /* DataModels.swift */; };
 		A848968A2D07A2A7008AA7B7 /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84896892D07A2A7008AA7B7 /* CartView.swift */; };
 		A848968C2D07A2EF008AA7B7 /* CategoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A848968B2D07A2EF008AA7B7 /* CategoryListView.swift */; };
 		A848968E2D07A364008AA7B7 /* ProductsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A848968D2D07A364008AA7B7 /* ProductsListView.swift */; };
 		A84896902D07A3A6008AA7B7 /* ProductDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A848968F2D07A3A6008AA7B7 /* ProductDetailView.swift */; };
-		A84896922D07BCB3008AA7B7 /* CofirmationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84896912D07BCB3008AA7B7 /* CofirmationView.swift */; };
+		A84896922D07BCB3008AA7B7 /* ConfirmationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84896912D07BCB3008AA7B7 /* ConfirmationView.swift */; };
 		A8496F682D18B24200FBD7E7 /* WebRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8496F672D18B24200FBD7E7 /* WebRequests.swift */; };
+		A8961BD52D199DF900C39249 /* AddProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8961BD42D199DF900C39249 /* AddProductView.swift */; };
 		A8A5AB5F2CF902B600A5ABC6 /* ShoppingListApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8A5AB5E2CF902B600A5ABC6 /* ShoppingListApp.swift */; };
 		A8A5AB612CF902B600A5ABC6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8A5AB602CF902B600A5ABC6 /* ContentView.swift */; };
 		A8A5AB632CF902B800A5ABC6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A8A5AB622CF902B800A5ABC6 /* Assets.xcassets */; };
@@ -26,14 +26,14 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A81AD9DE2D15D843002E0358 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
-		A81AD9E02D15E002002E0358 /* DataModelJSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataModelJSON.swift; sourceTree = "<group>"; };
+		A81AD9E02D15E002002E0358 /* DataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataModels.swift; sourceTree = "<group>"; };
 		A84896892D07A2A7008AA7B7 /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
 		A848968B2D07A2EF008AA7B7 /* CategoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryListView.swift; sourceTree = "<group>"; };
 		A848968D2D07A364008AA7B7 /* ProductsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsListView.swift; sourceTree = "<group>"; };
 		A848968F2D07A3A6008AA7B7 /* ProductDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductDetailView.swift; sourceTree = "<group>"; };
-		A84896912D07BCB3008AA7B7 /* CofirmationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CofirmationView.swift; sourceTree = "<group>"; };
+		A84896912D07BCB3008AA7B7 /* ConfirmationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmationView.swift; sourceTree = "<group>"; };
 		A8496F672D18B24200FBD7E7 /* WebRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRequests.swift; sourceTree = "<group>"; };
+		A8961BD42D199DF900C39249 /* AddProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddProductView.swift; sourceTree = "<group>"; };
 		A8A5AB5B2CF902B600A5ABC6 /* ShoppingList.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShoppingList.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A8A5AB5E2CF902B600A5ABC6 /* ShoppingListApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListApp.swift; sourceTree = "<group>"; };
 		A8A5AB602CF902B600A5ABC6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -56,6 +56,46 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A8961BD02D199CE300C39249 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A8A5AB602CF902B600A5ABC6 /* ContentView.swift */,
+				A8961BD32D199D6400C39249 /* Orders */,
+				A8961BD22D199D5500C39249 /* Search */,
+				A8961BD12D199D4400C39249 /* Cart */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A8961BD12D199D4400C39249 /* Cart */ = {
+			isa = PBXGroup;
+			children = (
+				A84896892D07A2A7008AA7B7 /* CartView.swift */,
+				A84896912D07BCB3008AA7B7 /* ConfirmationView.swift */,
+			);
+			path = Cart;
+			sourceTree = "<group>";
+		};
+		A8961BD22D199D5500C39249 /* Search */ = {
+			isa = PBXGroup;
+			children = (
+				A848968B2D07A2EF008AA7B7 /* CategoryListView.swift */,
+				A848968F2D07A3A6008AA7B7 /* ProductDetailView.swift */,
+				A848968D2D07A364008AA7B7 /* ProductsListView.swift */,
+				A8961BD42D199DF900C39249 /* AddProductView.swift */,
+			);
+			path = Search;
+			sourceTree = "<group>";
+		};
+		A8961BD32D199D6400C39249 /* Orders */ = {
+			isa = PBXGroup;
+			children = (
+				A8C636022D185225007C9FE5 /* OrderListView.swift */,
+				A8C636042D1853FE007C9FE5 /* OrderDetailView.swift */,
+			);
+			path = Orders;
+			sourceTree = "<group>";
+		};
 		A8A5AB522CF902B600A5ABC6 = {
 			isa = PBXGroup;
 			children = (
@@ -75,22 +115,14 @@
 		A8A5AB5D2CF902B600A5ABC6 /* ShoppingList */ = {
 			isa = PBXGroup;
 			children = (
-				A84896892D07A2A7008AA7B7 /* CartView.swift */,
-				A848968B2D07A2EF008AA7B7 /* CategoryListView.swift */,
-				A8A5AB602CF902B600A5ABC6 /* ContentView.swift */,
+				A8961BD02D199CE300C39249 /* Views */,
 				A8A5AB672CF902B800A5ABC6 /* Persistence.swift */,
-				A848968F2D07A3A6008AA7B7 /* ProductDetailView.swift */,
-				A848968D2D07A364008AA7B7 /* ProductsListView.swift */,
 				A8A5AB5E2CF902B600A5ABC6 /* ShoppingListApp.swift */,
+				A81AD9E02D15E002002E0358 /* DataModels.swift */,
+				A8496F672D18B24200FBD7E7 /* WebRequests.swift */,
+				A8A5AB692CF902B800A5ABC6 /* ShoppingList.xcdatamodeld */,
 				A8A5AB622CF902B800A5ABC6 /* Assets.xcassets */,
 				A8A5AB642CF902B800A5ABC6 /* Preview Content */,
-				A8A5AB692CF902B800A5ABC6 /* ShoppingList.xcdatamodeld */,
-				A84896912D07BCB3008AA7B7 /* CofirmationView.swift */,
-				A81AD9DE2D15D843002E0358 /* LoadingView.swift */,
-				A81AD9E02D15E002002E0358 /* DataModelJSON.swift */,
-				A8C636022D185225007C9FE5 /* OrderListView.swift */,
-				A8C636042D1853FE007C9FE5 /* OrderDetailView.swift */,
-				A8496F672D18B24200FBD7E7 /* WebRequests.swift */,
 			);
 			path = ShoppingList;
 			sourceTree = "<group>";
@@ -178,10 +210,10 @@
 				A8496F682D18B24200FBD7E7 /* WebRequests.swift in Sources */,
 				A8A5AB682CF902B800A5ABC6 /* Persistence.swift in Sources */,
 				A848968C2D07A2EF008AA7B7 /* CategoryListView.swift in Sources */,
-				A81AD9E12D15E002002E0358 /* DataModelJSON.swift in Sources */,
-				A81AD9DF2D15D843002E0358 /* LoadingView.swift in Sources */,
+				A81AD9E12D15E002002E0358 /* DataModels.swift in Sources */,
 				A8C636032D185225007C9FE5 /* OrderListView.swift in Sources */,
-				A84896922D07BCB3008AA7B7 /* CofirmationView.swift in Sources */,
+				A84896922D07BCB3008AA7B7 /* ConfirmationView.swift in Sources */,
+				A8961BD52D199DF900C39249 /* AddProductView.swift in Sources */,
 				A8A5AB6B2CF902B800A5ABC6 /* ShoppingList.xcdatamodeld in Sources */,
 				A84896902D07A3A6008AA7B7 /* ProductDetailView.swift in Sources */,
 				A8A5AB612CF902B600A5ABC6 /* ContentView.swift in Sources */,
