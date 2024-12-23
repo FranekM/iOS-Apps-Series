@@ -18,12 +18,17 @@ struct OrderListView : View {
     var body : some View {
         VStack {
             NavigationStack {
+                Text("Orders list:")
+                    .font(.title)
+                    .padding()
                 List {
                     ForEach(orders) { order in
                         NavigationLink(destination: OrderDetailView(order: order)) {
                             let dateAsText: String = order.orderDate?.formatted() ?? "unknownDate"
                             let customerName: String = order.customerName ?? "unknown customer"
                             Text(dateAsText + " for " + customerName)
+                                .multilineTextAlignment(.leading)
+                                .padding()
                         }
                     }
                 }
@@ -31,4 +36,10 @@ struct OrderListView : View {
         }
     }
     
+}
+
+#Preview {
+    let persistenceController = PersistenceController.shared
+    return OrderListView()
+        .environment(\.managedObjectContext, persistenceController.container.viewContext)
 }

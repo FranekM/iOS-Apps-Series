@@ -15,6 +15,7 @@ struct CartView: View {
         VStack {
             Text("Your cart")
                 .font(.title)
+                .padding()
             List {
                 if (cart.entries.count > 0) {
                     ForEach($cart.entries) { $entry in

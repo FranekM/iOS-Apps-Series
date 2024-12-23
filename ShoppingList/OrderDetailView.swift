@@ -38,10 +38,29 @@ struct OrderDetailView : View {
     var body : some View {
         VStack {
             VStack {
-                Text("Customer name: " + (order.customerName ?? "unknown customer"))
-                Text("Order placed: " + (order.orderDate?.formatted() ?? "unknown date"))
+                Text("Order details")
+                    .font(.title)
+                    .padding()
+                HStack {
+                    Text("Customer name: " + (order.customerName ?? "unknown customer"))
+                        .padding(.top, 4)
+                        .padding(.bottom, 4)
+                    Spacer()
+                }
+                HStack {
+                    Text("Order placed: " + (order.orderDate?.formatted() ?? "unknown date"))
+                        .padding(.top, 4)
+                        .padding(.bottom, 4)
+                    Spacer()
+                }
             }
             VStack {
+                HStack {
+                    Text("Ordered products:")
+                        .multilineTextAlignment(.leading)
+                        .padding()
+                    Spacer()
+                }
                 List {
                     ForEach(entries) { entry in
                         let quantity: String = String(entry.quantity)
@@ -51,6 +70,12 @@ struct OrderDetailView : View {
                 }
             }
             VStack {
+                HStack {
+                    Text("Order status history:")
+                        .multilineTextAlignment(.leading)
+                        .padding()
+                    Spacer()
+                }
                 List {
                     ForEach(statuses) { status in
                         let statusString: String = status.status ?? "unknown status"
@@ -61,5 +86,6 @@ struct OrderDetailView : View {
             }
         }
     }
+    
     
 }

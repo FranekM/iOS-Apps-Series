@@ -29,8 +29,6 @@ struct PersistenceController {
     }
     
     
-
-    
     func updateCoreDataOrder(with entities: [OrderJSON]) {
         let context = container.viewContext
         
@@ -93,12 +91,14 @@ struct PersistenceController {
                 if let existingEntry = entryMap[entry.id] {
                     existingEntry.quantity = Int32(entry.quantity)
                     existingEntry.product = product
+                    existingEntry.order = orderForEntry[entry.id]
                     entryMap.removeValue(forKey: entry.id)
                 } else {
-                        let newEntry = OrderEntry(context: context)
-                        newEntry.id = entry.id
-                        newEntry.quantity = Int32(entry.quantity)
-                        newEntry.product = product
+                    let newEntry = OrderEntry(context: context)
+                    newEntry.id = entry.id
+                    newEntry.quantity = Int32(entry.quantity)
+                    newEntry.order = orderForEntry[entry.id]
+                    newEntry.product = product
                 }
             }
             
@@ -110,12 +110,14 @@ struct PersistenceController {
                 if let existingStatus = statusMap[status.id] {
                     existingStatus.date = status.date
                     existingStatus.status = status.status.rawValue
+                    existingStatus.order = orderForStatus[status.id]
                     statusMap.removeValue(forKey: status.id)
                 } else {
                     let newStatus = OrderStatus(context: context)
                     newStatus.id = status.id
                     newStatus.date = status.date
                     newStatus.status = status.status.rawValue
+                    newStatus.order = orderForStatus[status.id]
                 }
             }
             

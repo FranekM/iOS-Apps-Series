@@ -22,6 +22,7 @@ struct CategoryListView: View {
             VStack {
                 Text("Search products")
                     .font(.title)
+                    .padding()
                 NavigationStack {
                     List {
                         ForEach(categories) { cat in
