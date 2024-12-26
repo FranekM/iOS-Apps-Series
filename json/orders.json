@@ -1,0 +1,61 @@
+[
+    {
+        "orderDate": 756921290.899787,
+        "customerName": "Bartosz",
+        "statusHistory": [
+            {
+                "id": "19B9F5BC-64CD-415C-B5BF-D7333FC64C91",
+                "date": 756921290.899734,
+                "status": "Pending"
+            },
+            {
+                "id": "d9fe7176-d930-4df0-bf51-9d8c4dba2c91",
+                "status": "Processing",
+                "date": 756921300.506
+            },
+            {
+                "id": "70e69cc6-023f-4bae-bd8f-c88313a9dcd8",
+                "status": "Shipped",
+                "date": 756921360.858
+            },
+            {
+                "id": "712659f7-735c-46a3-829c-9d103a53a1ca",
+                "status": "In Transit",
+                "date": 756921420.26
+            },
+            {
+                "id": "e7f3ef3d-511e-4dbd-ad91-fcbab5c7d778",
+                "status": "Out for Delivery",
+                "date": 756921480.736
+            },
+            {
+                "id": "aa6fddc2-8a63-4eac-9983-2d0b41fa0502",
+                "status": "Delivered",
+                "date": 756921540.162
+            },
+            {
+                "id": "a4dab993-652a-4fdf-9f15-82f4f435ea09",
+                "status": "Completed",
+                "date": 756921600.686
+            }
+        ],
+        "id": "D0FA7686-C840-4E6E-9799-5AE6AA2B9184",
+        "orderEntries": [
+            {
+                "id": "06947325-4A18-480F-9841-4A79FDB1F392",
+                "productId": "062083C7-2BF6-4D09-8AA4-320665A8F4C4",
+                "quantity": 5
+            },
+            {
+                "id": "E4011FF2-2C25-4C47-B78F-65F563C5AFBF",
+                "quantity": 2,
+                "productId": "BB1BF9AD-C3C1-4BE2-A6CA-871BE7E663A0"
+            },
+            {
+                "productId": "FE1F3036-D2F5-4239-87CC-D73088A5892B",
+                "quantity": 1,
+                "id": "1F8C5E8F-F2C9-4E54-AFD1-DA44641B2AFC"
+            }
+        ]
+    }
+]

@@ -1,0 +1,410 @@
+[
+    {
+        "uuid": "7e32ddb0-2071-45a0-985a-1f5e4b21c909",
+        "name": "Books",
+        "products": [
+            {
+                "uuid": "909a9c3a-14f0-40f5-8c3a-5d5ebf232b5c",
+                "name": "1984",
+                "desc": "A chilling dystopian novel by George Orwell, written in 1949. It explores the dangers of totalitarianism and extreme political ideology in a nightmarish society.",
+                "isAvailable": true,
+                "quantity": 30,
+                "specification": [
+                    {
+                        "uuid": "8b9ff800-fac2-4b4d-9282-53324209ed8f",
+                        "key": "Author",
+                        "value": "George Orwell"
+                    },
+                    {
+                        "uuid": "c2e03878-5c06-405d-bacc-7a9255d065bc",
+                        "key": "Genre",
+                        "value": "Dystopian"
+                    },
+                    {
+                        "uuid": "025e7502-5105-4f45-9df5-8861d45c6329",
+                        "key": "Published",
+                        "value": "1949"
+                    }
+                ]
+            },
+            {
+                "uuid": "151e32ec-9cfd-4c08-9ffb-52be5f2adf4e",
+                "name": "Pride and Prejudice",
+                "desc": "A classic romantic novel by Jane Austen, set in 19th century England. The story revolves around the complex courtship of Elizabeth Bennet and Mr. Darcy, full of wit and social commentary.",
+                "isAvailable": false,
+                "quantity": 0,
+                "specification": [
+                    {
+                        "uuid": "33544171-8b22-477e-b477-baaad61c4fc3",
+                        "key": "Author",
+                        "value": "Jane Austen"
+                    },
+                    {
+                        "uuid": "8272e085-d08e-4451-bd92-788b485be9f4",
+                        "key": "Genre",
+                        "value": "Romantic"
+                    },
+                    {
+                        "uuid": "9c7c2811-e09a-4af7-8152-eb4aa2ebdadc",
+                        "key": "Published",
+                        "value": "1813"
+                    }
+                ]
+            },
+            {
+                "uuid": "f901d0a9-5db4-46f0-87fe-33e813145a50",
+                "name": "The Great Gatsby",
+                "desc": "A tragic novel by F. Scott Fitzgerald, set in the Jazz Age of the 1920s. It tells the story of the mysterious and wealthy Jay Gatsby and his obsessive love for Daisy Buchanan.",
+                "isAvailable": true,
+                "quantity": 50,
+                "specification": [
+                    {
+                        "uuid": "b97b1dad-4dec-48cd-9e25-feace42be880",
+                        "key": "Author",
+                        "value": "F. Scott Fitzgerald"
+                    },
+                    {
+                        "uuid": "b83d9009-e8f6-4be3-9198-59eb963f406b",
+                        "key": "Genre",
+                        "value": "Tragedy"
+                    },
+                    {
+                        "uuid": "fa6fda6f-502a-41f7-9acb-8137c161b55f",
+                        "key": "Published",
+                        "value": "1925"
+                    }
+                ]
+            },
+            {
+                "uuid": "a8aeeca3-2f96-46e7-b52f-0fc1240d294d",
+                "name": "To Kill a Mockingbird",
+                "desc": "A compelling novel by Harper Lee exploring themes of racial injustice and moral growth in the Deep South, seen through the eyes of young Scout Finch and her father, Atticus Finch.",
+                "isAvailable": true,
+                "quantity": 40,
+                "specification": [
+                    {
+                        "uuid": "8440a5e7-67a5-4866-a17f-961174add36a",
+                        "key": "Author",
+                        "value": "Harper Lee"
+                    },
+                    {
+                        "uuid": "be917cf2-ce7f-4a77-8235-1848f10dc89e",
+                        "key": "Genre",
+                        "value": "Southern Gothic"
+                    },
+                    {
+                        "uuid": "bedc4a01-c813-4f45-bb6c-0d5798e09d69",
+                        "key": "Published",
+                        "value": "1960"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "uuid": "62f03d83-4eed-4157-82e3-3c9006fa5430",
+        "name": "Movies",
+        "products": [
+            {
+                "uuid": "bee70919-bf63-439e-ac87-a5c62ec65416",
+                "name": "Inception",
+                "desc": "A mind-bending sci-fi movie directed by Christopher Nolan, released in 2010. It delves into the world of dreams and subconscious, following a skilled thief who steals corporate secrets.",
+                "isAvailable": true,
+                "quantity": 20,
+                "specification": [
+                    {
+                        "uuid": "7de12ad4-3a97-40ca-a865-3d76b08edbdc",
+                        "key": "Director",
+                        "value": "Christopher Nolan"
+                    },
+                    {
+                        "uuid": "a564526e-e447-400c-9395-f2fa375bb425",
+                        "key": "Genre",
+                        "value": "Science Fiction"
+                    },
+                    {
+                        "uuid": "895436bb-824d-41f5-b305-c96956e43fec",
+                        "key": "Released",
+                        "value": "2010"
+                    }
+                ]
+            },
+            {
+                "uuid": "a38e7016-f28e-4d66-9d68-b10aab16975d",
+                "name": "The Shawshank Redemption",
+                "desc": "A powerful drama film directed by Frank Darabont, adapted from a Stephen King story. It narrates the journey of Andy Dufresne, a man sentenced to life in prison for a crime he didn't commit.",
+                "isAvailable": true,
+                "quantity": 15,
+                "specification": [
+                    {
+                        "uuid": "66d6f551-f48b-4209-a63a-f29ad68e967b",
+                        "key": "Director",
+                        "value": "Frank Darabont"
+                    },
+                    {
+                        "uuid": "64af6a52-8f92-436c-a45c-7256437b6aee",
+                        "key": "Genre",
+                        "value": "Drama"
+                    },
+                    {
+                        "uuid": "f18de540-5122-4634-8d0d-6fcaa74d73fc",
+                        "key": "Released",
+                        "value": "1994"
+                    }
+                ]
+            },
+            {
+                "uuid": "4bc28512-2d03-442c-ac10-4b6ec1b7dc60",
+                "name": "The Godfather",
+                "desc": "A classic crime film directed by Francis Ford Coppola, released in 1972. It chronicles the powerful Italian-American crime family of Don Vito Corleone and his son Michael Corleone's rise to power.",
+                "isAvailable": false,
+                "quantity": 0,
+                "specification": [
+                    {
+                        "uuid": "9e842b2c-f584-46ed-84f5-e4a711f20da0",
+                        "key": "Director",
+                        "value": "Francis Ford Coppola"
+                    },
+                    {
+                        "uuid": "9a5c328b-2649-44ed-98a8-8cac09520594",
+                        "key": "Genre",
+                        "value": "Crime"
+                    },
+                    {
+                        "uuid": "da6e903e-a50f-4501-bfc7-2e2eb2a16293",
+                        "key": "Released",
+                        "value": "1972"
+                    }
+                ]
+            },
+            {
+                "uuid": "a76b0f81-ce1f-4174-9713-c22bd509a074",
+                "name": "The Matrix",
+                "desc": "A revolutionary sci-fi movie directed by the Wachowskis, released in 1999. It explores the concept of reality versus illusion through the eyes of Neo, a hacker who discovers the truth about his world.",
+                "isAvailable": true,
+                "quantity": 25,
+                "specification": [
+                    {
+                        "uuid": "7fdb965b-ea3b-4781-b5d5-15e6c6d75e60",
+                        "key": "Director",
+                        "value": "Lana Wachowski, Lilly Wachowski"
+                    },
+                    {
+                        "uuid": "a4237822-d88b-49b9-ac68-9c7cf204ef86",
+                        "key": "Genre",
+                        "value": "Science Fiction"
+                    },
+                    {
+                        "uuid": "85251285-4e81-44d2-83eb-d2b54a52b14d",
+                        "key": "Released",
+                        "value": "1999"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "uuid": "df96ad95-c205-465b-bace-d93baf6591cd",
+        "name": "Music Albums",
+        "products": [
+            {
+                "uuid": "dbbc16cd-a216-4e5b-940d-016de2ef2e9f",
+                "name": "Thriller",
+                "desc": "An iconic pop album by Michael Jackson, known for its groundbreaking music videos and chart-topping hits like 'Beat It' and 'Billie Jean', making it one of the best-selling albums of all time.",
+                "isAvailable": true,
+                "quantity": 30,
+                "specification": [
+                    {
+                        "uuid": "b7fb3928-f6ad-4b33-9ba8-bd0c19acc30b",
+                        "key": "Artist",
+                        "value": "Michael Jackson"
+                    },
+                    {
+                        "uuid": "f09f4811-49ec-4909-9974-94e573f8647c",
+                        "key": "Genre",
+                        "value": "Pop"
+                    },
+                    {
+                        "uuid": "4ca729bd-8eeb-4096-a624-6d0324c9837b",
+                        "key": "Released",
+                        "value": "1982"
+                    }
+                ]
+            },
+            {
+                "uuid": "8080dcb5-e03a-45e8-80ca-6f1f58b69fc4",
+                "name": "The Dark Side of the Moon",
+                "desc": "A landmark progressive rock album by Pink Floyd, celebrated for its conceptual depth and sonic experimentation. It includes iconic tracks like 'Time' and 'Money', and remains a best-seller.",
+                "isAvailable": false,
+                "quantity": 0,
+                "specification": [
+                    {
+                        "uuid": "499bdb46-1fae-4bb4-9586-b11a8add2639",
+                        "key": "Artist",
+                        "value": "Pink Floyd"
+                    },
+                    {
+                        "uuid": "8c230b12-8ec5-4260-887a-a86c2a91b694",
+                        "key": "Genre",
+                        "value": "Progressive Rock"
+                    },
+                    {
+                        "uuid": "8ae85432-6dfe-4367-b50c-5520382a44e7",
+                        "key": "Released",
+                        "value": "1973"
+                    }
+                ]
+            },
+            {
+                "uuid": "a560447f-ff6b-44a6-9587-a844815f5349",
+                "name": "Abbey Road",
+                "desc": "A seminal rock album by The Beatles, featuring their iconic crosswalk cover. This album includes classics like 'Come Together' and 'Here Comes the Sun', marking the band's final studio recordings.",
+                "isAvailable": true,
+                "quantity": 20,
+                "specification": [
+                    {
+                        "uuid": "b163910b-96a4-4047-b307-ad27a2ca533a",
+                        "key": "Artist",
+                        "value": "The Beatles"
+                    },
+                    {
+                        "uuid": "44dccb8b-a840-4ad4-8565-b2b785ac2930",
+                        "key": "Genre",
+                        "value": "Rock"
+                    },
+                    {
+                        "uuid": "3f14185b-9f90-428d-a290-2dab946362b2",
+                        "key": "Released",
+                        "value": "1969"
+                    }
+                ]
+            },
+            {
+                "uuid": "106cfbd7-e4da-44a1-a0c0-5174fc19212d",
+                "name": "Rumours",
+                "desc": "A rock album by Fleetwood Mac, acclaimed for its cohesive sound and songwriting. With hit singles like 'Go Your Own Way' and 'Dreams', it became one of the best-selling albums of all time.",
+                "isAvailable": true,
+                "quantity": 25,
+                "specification": [
+                    {
+                        "uuid": "c9b35416-6756-48e7-b0e9-b8e475207b9b",
+                        "key": "Artist",
+                        "value": "Fleetwood Mac"
+                    },
+                    {
+                        "uuid": "1fb5df51-dd87-4977-b30d-28fdc5b7b72f",
+                        "key": "Genre",
+                        "value": "Rock"
+                    },
+                    {
+                        "uuid": "ee4ca174-5cae-40a6-9f77-36cd21f67b8b",
+                        "key": "Released",
+                        "value": "1977"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "uuid": "3ed47697-158a-4abe-875f-a481407538cb",
+        "name": "Art Prints",
+        "products": [
+            {
+                "uuid": "2ecb98e8-8e2e-4657-901e-b80715138543",
+                "name": "Starry Night",
+                "desc": "An art print of Vincent van Gogh's mesmerizing 'Starry Night' painting from 1889. This work of art captures the swirling night sky over a quiet village, showcasing Van Gogh's unique style.",
+                "isAvailable": true,
+                "quantity": 10,
+                "specification": [
+                    {
+                        "uuid": "2fbb0647-55c9-4104-812a-288f07e9c22d",
+                        "key": "Artist",
+                        "value": "Vincent van Gogh"
+                    },
+                    {
+                        "uuid": "f2e5e80c-48cd-416c-8e1b-f54e9fccec37",
+                        "key": "Medium",
+                        "value": "Oil on canvas"
+                    },
+                    {
+                        "uuid": "4934903a-5069-4aec-a3cd-fc0969bd2672",
+                        "key": "Year",
+                        "value": "1889"
+                    }
+                ]
+            },
+            {
+                "uuid": "f930195f-12a3-47ff-8b71-997ee876d282",
+                "name": "The Persistence of Memory",
+                "desc": "An art print of Salvador Dal\u0102\u00ad's surreal 'The Persistence of Memory' from 1931. Known for its melting clocks, this painting represents the fluidity of time in a dream-like landscape.",
+                "isAvailable": true,
+                "quantity": 5,
+                "specification": [
+                    {
+                        "uuid": "1bf6ebb6-28f2-4091-afc8-36f121d88d5d",
+                        "key": "Artist",
+                        "value": "Salvador Dal\u0102\u00ad"
+                    },
+                    {
+                        "uuid": "2a10ad0d-09e8-4067-b57c-fc2af8f64a93",
+                        "key": "Medium",
+                        "value": "Oil on canvas"
+                    },
+                    {
+                        "uuid": "d7f42c76-a18b-49fe-b84c-d5e000c0731d",
+                        "key": "Year",
+                        "value": "1931"
+                    }
+                ]
+            },
+            {
+                "uuid": "66692f42-3528-4440-a832-add833b47317",
+                "name": "Mona Lisa",
+                "desc": "An art print of Leonardo da Vinci's famous 'Mona Lisa', painted in the early 1500s. This portrait is renowned for its enigmatic expression and masterful technique, making it a timeless masterpiece.",
+                "isAvailable": false,
+                "quantity": 0,
+                "specification": [
+                    {
+                        "uuid": "5b997ff2-afd1-4512-a325-75a4766fc9b5",
+                        "key": "Artist",
+                        "value": "Leonardo da Vinci"
+                    },
+                    {
+                        "uuid": "95bc803c-9374-4762-b2d0-ece29a1dc5fd",
+                        "key": "Medium",
+                        "value": "Oil on poplar panel"
+                    },
+                    {
+                        "uuid": "a8b0b298-d99a-42bf-992d-20e766a81595",
+                        "key": "Year",
+                        "value": "1503-1506"
+                    }
+                ]
+            },
+            {
+                "uuid": "6854fd00-a653-468c-8988-867a4a4f6e61",
+                "name": "The Scream",
+                "desc": "An art print of Edvard Munch's haunting 'The Scream', created in 1893. This iconic work captures a figure's anguished expression against a tumultuous sky, symbolizing existential angst.",
+                "isAvailable": true,
+                "quantity": 8,
+                "specification": [
+                    {
+                        "uuid": "bdf96f70-8879-417b-9c78-ccb34f9d41cd",
+                        "key": "Artist",
+                        "value": "Edvard Munch"
+                    },
+                    {
+                        "uuid": "02bc7072-50d8-4cfa-bed7-75e48cc2e8bb",
+                        "key": "Medium",
+                        "value": "Oil, tempera, pastel and crayon on cardboard"
+                    },
+                    {
+                        "uuid": "006396e6-a170-44c0-9d37-ab85d7237bbc",
+                        "key": "Year",
+                        "value": "1893"
+                    }
+                ]
+            }
+        ]
+    }
+]
