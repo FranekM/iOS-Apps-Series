@@ -72,8 +72,7 @@ struct WebRequests {
             headers: [
                 "Authorization": "Bearer " + apiKey,
                 "Ngrok-Version": "2"
-            ],
-            body: nil
+            ]
         )
         
         do {
@@ -134,7 +133,7 @@ struct WebRequests {
     func postProduct(
         product: ProductTemp,
         categoryId: UUID,
-        doAfter: @escaping (String) -> Void,
+        doAfter: @escaping () -> Void,
         updateNgrokEndpointUrl: Bool = true
     ) {
         var se: [SpecificationEntryJSON] = []
@@ -170,8 +169,8 @@ struct WebRequests {
                     headers: ["Content-Type": "application/json"],
                     body: data
                 )
-                let resDataString = String(data: resData, encoding: .utf8) ?? "response data not readable"
-                doAfter(resDataString)
+                // let resDataString = String(data: resData, encoding: .utf8) ?? "response data not readable"
+                doAfter()
             } catch {
                 fatalError("Cannot post order")
             }

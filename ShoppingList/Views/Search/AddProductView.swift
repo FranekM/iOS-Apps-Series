@@ -11,6 +11,7 @@ struct AddProductView : View {
     var category: Category
     @State private var product: ProductTemp = ProductTemp()
     @State private var isLoading: Bool = false
+    @State private var isClearing: Bool = false
     @Binding var isAddProductVisible: Bool
     
     var body : some View {
@@ -36,7 +37,11 @@ struct AddProductView : View {
                                 TextField("value", text: $spec.value)
                             }
                         }.onDelete { indices in
-                            product.specifications.remove(atOffsets: indices)
+                            for index in indices {
+                                if product.specifications.indices.contains(index) {
+                                    product.specifications.remove(at: index)
+                                }
+                            }
                         }
                         Button(action: {
                             product.specifications.append(SpecificationEntryTemp())
@@ -64,6 +69,7 @@ struct AddProductView : View {
                             }
                         }
                     }
+                    .disabled(isClearing)
             }
             
             if isLoading {
@@ -80,16 +86,15 @@ struct AddProductView : View {
     
     func postProduct() {
         isLoading = true
+        isClearing = true
         DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
             WebRequests.shared.postProduct(
                 product: product,
                 categoryId: category.id!,
-                doAfter: { resDataString in
-                    print("done")
+                doAfter: {
                     DispatchQueue.main.async {
-                        print("done async")
+                        clearForm()
                         isLoading = false
-                        product = ProductTemp()
                     }
                 }
             )
@@ -97,7 +102,14 @@ struct AddProductView : View {
     }
     
     func clearForm() {
-        product = ProductTemp()
+        isClearing = true
+        product.id = UUID()
+        product.name = ""
+        product.quantity = 0
+        product.desc = ""
+        product.isAvailable = false
+        product.specifications.removeAll()
+        isClearing = false
     }
     
 }
