@@ -31,15 +31,17 @@ struct AddProductView : View {
                         }
                     }
                     Section(header: Text("Specifications")) {
-                        ForEach($product.specifications) { $spec in
-                            HStack {
-                                TextField("key", text: $spec.key)
-                                TextField("value", text: $spec.value)
-                            }
-                        }.onDelete { indices in
-                            for index in indices {
-                                if product.specifications.indices.contains(index) {
-                                    product.specifications.remove(at: index)
+                        if !isClearing {
+                            ForEach($product.specifications) { $spec in
+                                HStack {
+                                    TextField("key", text: $spec.key)
+                                    TextField("value", text: $spec.value)
+                                }
+                            }.onDelete { indices in
+                                for index in indices {
+                                    if product.specifications.indices.contains(index) {
+                                        product.specifications.remove(at: index)
+                                    }
                                 }
                             }
                         }
@@ -69,7 +71,6 @@ struct AddProductView : View {
                             }
                         }
                     }
-                    .disabled(isClearing)
             }
             
             if isLoading {

@@ -31,7 +31,7 @@ struct OrderListView : View {
                     } else {
                         ForEach(orders) { order in
                             NavigationLink(destination: OrderDetailView(order: order)) {
-                                let dateAsText: String = order.orderDate?.formatted() ?? "unknownDate"
+                                let dateAsText: String = formattedDate(order.orderDate)
                                 let customerName: String = order.customerName ?? "unknown customer"
                                 Text(dateAsText + " for " + customerName)
                             }
@@ -45,6 +45,16 @@ struct OrderListView : View {
                 .padding()
 
             }
+        }
+    }
+    
+    func formattedDate(_ date: Optional<Date>) -> String {
+        if let date = date {
+            let formatter = DateFormatter()
+            formatter.dateFormat = "yyyy-MM-dd HH:mm"
+            return formatter.string(from: date)
+        } else {
+            return "unknown date"
         }
     }
     
