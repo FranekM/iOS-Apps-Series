@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -25,7 +25,68 @@
 		A8C636052D1853FE007C9FE5 /* OrderDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8C636042D1853FE007C9FE5 /* OrderDetailView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		783555772D2FF35600B89D43 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = F435027A1A6791B200038A29;
+			remoteInfo = OAuthSwift;
+		};
+		783555792D2FF35600B89D43 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = C48B28021AFA598D00C7DEF6;
+			remoteInfo = OAuthSwiftMacOS;
+		};
+		7835557B2D2FF35600B89D43 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = C4B6EE1E1BF74CE300443596;
+			remoteInfo = OAuthSwiftTVOS;
+		};
+		7835557D2D2FF35600B89D43 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = C40890C01C11B37000E3146A;
+			remoteInfo = OAuthSwiftWatchOS;
+		};
+		7835557F2D2FF35600B89D43 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = F451E3C5195B8CD80051434C;
+			remoteInfo = OAuthSwiftDemo;
+		};
+		783555812D2FF35600B89D43 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = C49FD5241AFB5DF500791E1A;
+			remoteInfo = OAuthSwiftMacOSDemo;
+		};
+		783555832D2FF35600B89D43 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = C4D50DF71BFB693F0053B624;
+			remoteInfo = OAuthSwiftTests;
+		};
+		7882A77F2D67BCE200A52602 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = F43502791A6791B200038A29;
+			remoteInfo = OAuthSwift;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = OAuthSwift.xcodeproj; path = ../OAuthSwift/OAuthSwift.xcodeproj; sourceTree = SOURCE_ROOT; };
+		78A626252D677A230038934F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A81AD9E02D15E002002E0358 /* DataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataModels.swift; sourceTree = "<group>"; };
 		A84896892D07A2A7008AA7B7 /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
 		A848968B2D07A2EF008AA7B7 /* CategoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryListView.swift; sourceTree = "<group>"; };
@@ -45,6 +106,10 @@
 		A8C636042D1853FE007C9FE5 /* OrderDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		784CE7452D63603000BF774D /* Login */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Login; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		A8A5AB582CF902B600A5ABC6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
@@ -56,9 +121,24 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		7835556E2D2FF35600B89D43 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				783555782D2FF35600B89D43 /* OAuthSwift.framework */,
+				7835557A2D2FF35600B89D43 /* OAuthSwift.framework */,
+				7835557C2D2FF35600B89D43 /* OAuthSwift.framework */,
+				7835557E2D2FF35600B89D43 /* OAuthSwift.framework */,
+				783555802D2FF35600B89D43 /* OAuthSwiftDemo.app */,
+				783555822D2FF35600B89D43 /* OAuthSwiftMacOSDemo.app */,
+				783555842D2FF35600B89D43 /* OAuthSwiftTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		A8961BD02D199CE300C39249 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				784CE7452D63603000BF774D /* Login */,
 				A8A5AB602CF902B600A5ABC6 /* ContentView.swift */,
 				A8961BD32D199D6400C39249 /* Orders */,
 				A8961BD22D199D5500C39249 /* Search */,
@@ -101,6 +181,7 @@
 			children = (
 				A8A5AB5D2CF902B600A5ABC6 /* ShoppingList */,
 				A8A5AB5C2CF902B600A5ABC6 /* Products */,
+				7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */,
 			);
 			sourceTree = "<group>";
 		};
@@ -115,6 +196,7 @@
 		A8A5AB5D2CF902B600A5ABC6 /* ShoppingList */ = {
 			isa = PBXGroup;
 			children = (
+				78A626252D677A230038934F /* Info.plist */,
 				A8961BD02D199CE300C39249 /* Views */,
 				A8A5AB672CF902B800A5ABC6 /* Persistence.swift */,
 				A8A5AB5E2CF902B600A5ABC6 /* ShoppingListApp.swift */,
@@ -149,6 +231,10 @@
 			buildRules = (
 			);
 			dependencies = (
+				7882A7802D67BCE200A52602 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				784CE7452D63603000BF774D /* Login */,
 			);
 			name = ShoppingList;
 			productName = ShoppingList;
@@ -181,12 +267,70 @@
 			mainGroup = A8A5AB522CF902B600A5ABC6;
 			productRefGroup = A8A5AB5C2CF902B600A5ABC6 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 7835556E2D2FF35600B89D43 /* Products */;
+					ProjectRef = 7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				A8A5AB5A2CF902B600A5ABC6 /* ShoppingList */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		783555782D2FF35600B89D43 /* OAuthSwift.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = OAuthSwift.framework;
+			remoteRef = 783555772D2FF35600B89D43 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		7835557A2D2FF35600B89D43 /* OAuthSwift.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = OAuthSwift.framework;
+			remoteRef = 783555792D2FF35600B89D43 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		7835557C2D2FF35600B89D43 /* OAuthSwift.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = OAuthSwift.framework;
+			remoteRef = 7835557B2D2FF35600B89D43 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		7835557E2D2FF35600B89D43 /* OAuthSwift.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = OAuthSwift.framework;
+			remoteRef = 7835557D2D2FF35600B89D43 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		783555802D2FF35600B89D43 /* OAuthSwiftDemo.app */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.application;
+			path = OAuthSwiftDemo.app;
+			remoteRef = 7835557F2D2FF35600B89D43 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		783555822D2FF35600B89D43 /* OAuthSwiftMacOSDemo.app */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.application;
+			path = OAuthSwiftMacOSDemo.app;
+			remoteRef = 783555812D2FF35600B89D43 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		783555842D2FF35600B89D43 /* OAuthSwiftTests.xctest */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = OAuthSwiftTests.xctest;
+			remoteRef = 783555832D2FF35600B89D43 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		A8A5AB592CF902B600A5ABC6 /* Resources */ = {
@@ -223,6 +367,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7882A7802D67BCE200A52602 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = OAuthSwift;
+			targetProxy = 7882A77F2D67BCE200A52602 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A8A5AB6C2CF902B800A5ABC6 /* Debug */ = {
@@ -354,6 +506,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"ShoppingList/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShoppingList/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -382,6 +535,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"ShoppingList/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShoppingList/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

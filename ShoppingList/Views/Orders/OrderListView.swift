@@ -9,7 +9,7 @@ import SwiftUI
 
 struct OrderListView : View {
 
-    @FetchRequest (
+    @FetchRequest(
         entity: Order.entity(),
         sortDescriptors: [NSSortDescriptor(keyPath: \Order.orderDate, ascending: true)]
     ) private var orders: FetchedResults<Order>

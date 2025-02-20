@@ -7,11 +7,15 @@
 
 import SwiftUI
 import CoreData
+import OAuthSwift
 
 @main
 struct ShoppingListApp: App {
     let persistenceController = PersistenceController.shared
     let webRequests = WebRequests.shared
+    
+    @UIApplicationDelegateAdaptor(AppDelegate.self)
+    var delegate
     
     var body: some Scene {
         WindowGroup {
@@ -22,6 +26,26 @@ struct ShoppingListApp: App {
     
     init() {
         webRequests.downloadAndSave()
+    }
+    
+}
+ 
+class AppDelegate: NSObject, UIApplicationDelegate {
+    
+    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey  : Any] = [:]) -> Bool {
+      if url.host == "oauth-callback" {
+        OAuthSwift.handle(url: url)
+      }
+      return true
+    }
+    
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        guard let url = URLContexts.first?.url else {
+            return
+        }
+        if url.host == "oauth-callback" {
+            OAuthSwift.handle(url: url)
+        }
     }
     
 }

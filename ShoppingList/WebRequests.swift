@@ -12,8 +12,10 @@ struct WebRequests {
     static var shared: WebRequests = WebRequests()
     
     private let productsEndpoint = "/products"
+    private let personsEndpoint = "/persons"
     private let ordersEndpoint = "/orders"
-    private let apiKey = "YOUR_NGROK_API_KEY"
+    private let logInEndpoint = "/login"
+    private let apiKey = "YOUR_NGROK_API_KEY" // only for development stage in private repo
     private let ngrokApiUrl = "https://api.ngrok.com/endpoints"
     private let ngrokTunnelName = "prog_iOS-ShoppingList"
     
@@ -130,6 +132,77 @@ struct WebRequests {
         
     }
     
+    func signIn(
+        login: LoginTemp,
+        doAfter: @escaping (_: Bool) -> Void,
+        updateNgrokEndpointUrl: Bool = true
+    ) {
+        let log = LoginJSON(
+            username: login.username,
+            password: login.password
+        )
+        
+        Task {
+            if updateNgrokEndpointUrl || ngrokEndpointUrl == "" {
+                WebRequests.shared.ngrokEndpointUrl = try await getNgrokEndpoint()
+            }
+            
+            do {
+                let data = try JSONEncoder().encode(log)
+                let (_, res) = try await httpRequest(
+                    urlBase: WebRequests.shared.ngrokEndpointUrl + logInEndpoint,
+                    httpMethod: "POST",
+                    headers: ["Content-Type": "application/json"],
+                    body: data
+                )
+                guard let httpResponse = res as? HTTPURLResponse else {
+                    print("Invalid response")
+                    return
+                }
+                let success = (200...299).contains(httpResponse.statusCode)
+                doAfter(success)
+            } catch {
+                fatalError("Cannot post order")
+            }
+        }
+        
+    }
+    
+    func postPerson(
+        person: PersonTemp,
+        doAfter: @escaping () -> Void,
+        updateNgrokEndpointUrl: Bool = true
+    ) {
+        let per = PersonJSON(
+            id: person.id,
+            name: person.name,
+            lastName: person.lastName,
+            email: person.email,
+            password: person.password,
+            agreement1: person.agreement1,
+            agreement2: person.agreement2
+        )
+        
+        Task {
+            if updateNgrokEndpointUrl || ngrokEndpointUrl == "" {
+                WebRequests.shared.ngrokEndpointUrl = try await getNgrokEndpoint()
+            }
+            
+            do {
+                let data = try JSONEncoder().encode(per)
+                let (_, _) = try await httpRequest(
+                    urlBase: WebRequests.shared.ngrokEndpointUrl + personsEndpoint,
+                    httpMethod: "POST",
+                    headers: ["Content-Type": "application/json"],
+                    body: data
+                )
+                doAfter()
+            } catch {
+                fatalError("Cannot post order")
+            }
+        }
+    }
+    
     func postProduct(
         product: ProductTemp,
         categoryId: UUID,
@@ -162,7 +235,7 @@ struct WebRequests {
             
             do {
                 let data = try JSONEncoder().encode(prod)
-                let (resData, _) = try await httpRequest(
+                let (_, _) = try await httpRequest(
                     urlBase: WebRequests.shared.ngrokEndpointUrl + productsEndpoint,
                     httpMethod: "POST",
                     urlParams: ["categoryId": categoryId.uuidString],

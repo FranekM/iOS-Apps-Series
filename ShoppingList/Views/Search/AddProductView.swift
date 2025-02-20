@@ -16,12 +16,12 @@ struct AddProductView : View {
     
     var body : some View {
         ZStack {
-            NavigationView {
-                Form {
-                    Section(header: Text("Product Details")) {
-                        TextField("Name", text: $product.name)
-                        TextField("Description", text: $product.desc)
-                    }
+            NavigationView {Form {
+                Section(header: Text("Product Details")) {
+                    TextField("Name", text: $product.name)
+                    TextField("Description", text: $product.desc)
+                }
+                
                     Section(header: Text("Availability")){
                         Toggle("Available", isOn: $product.isAvailable)
                     }

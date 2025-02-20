@@ -14,6 +14,22 @@ struct CartEntryTemp : Identifiable {
     var quantity: Int
 }
 
+struct LoginTemp {
+    var username: String = ""
+    var password: String = ""
+}
+
+struct PersonTemp : Identifiable {
+    var id: UUID = UUID()
+    var name: String = ""
+    var lastName: String = ""
+    var email: String = ""
+    var password: String = ""
+    var passwordConfirmation: String = ""
+    var agreement1: Bool = false
+    var agreement2: Bool = false
+}
+
 struct ProductTemp : Identifiable {
     var id: UUID = UUID()
     var name: String = ""
@@ -27,6 +43,21 @@ struct SpecificationEntryTemp : Identifiable {
     var id: UUID = UUID()
     var key: String = ""
     var value: String = ""
+}
+
+struct LoginJSON : Codable {
+    var username: String
+    var password: String
+}
+
+struct PersonJSON : Codable {
+    var id: UUID
+    var name: String
+    var lastName: String
+    var email: String
+    var password: String
+    var agreement1: Bool
+    var agreement2: Bool
 }
 
 struct CategoryJSON : Codable {
