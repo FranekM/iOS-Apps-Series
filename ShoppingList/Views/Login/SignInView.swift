@@ -5,10 +5,12 @@
 //  Created by user271005 on 2/20/25.
 //
 
+import WebKit
 import SwiftUI
 import OAuthSwift
 import GoogleSignIn
 import GoogleSignInSwift
+import AuthenticationServices
 
 
 struct SignInView: View {
@@ -75,19 +77,26 @@ struct SignInView: View {
             accessTokenUrl: "https://github.com/login/oauth/access_token",
             responseType: "code"
         )
+
+        oauthswift.authorizeURLHandler = OAuthWebViewController()
         
-        _ = oauthswift.authorize(
-            withCallbackURL: URL(string: "shoppinglist://oauth-callback/github")!,
-            scope: "user,repo",
-            state: "OAUTH_STATE"){ result in
+        let auth = oauthswift.authorize(
+            withCallbackURL: URL(string: "com.shopping-list.apps://oauth-callback/github")!,
+            scope: "user",
+            state: "OAUTH_STATE") { result in
                 switch result {
                 case .success(let (credential, _, _)):
-                    print(credential.oauthToken)
-                    // Do your request
+                    let data = OAuthCredentialsJSON(
+                        email: "",
+                        accessToken: credential.oauthToken
+                    )
+                    WebRequests.shared.postCredentials(crednetials: data)
+                    isLoggedIn = true
                 case .failure(let error):
                     print(error.localizedDescription)
                 }
             }
+        
     }
     
     func getRootViewController() -> UIViewController? {
@@ -111,7 +120,12 @@ struct SignInView: View {
             guard let profile = result.user.profile else {
                 return
             }
-            
+            let data = OAuthCredentialsJSON(
+                email: profile.email,
+                accessToken: result.user.accessToken.tokenString
+            )
+            WebRequests.shared.postCredentials(crednetials: data)
+            isLoggedIn = true
         }
     }
 

@@ -23,12 +23,7 @@ struct ShoppingListApp: App {
             ContentView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
                 .onOpenURL { url in
-                    print("Recived in content view url \(url)")
-                    if url.host == "oauth-callback" {
-                        OAuthSwift.handle(url: url)
-                    } else {
-                        GIDSignIn.sharedInstance.handle(url)
-                    }
+                    GIDSignIn.sharedInstance.handle(url)
                 }
         }
     }

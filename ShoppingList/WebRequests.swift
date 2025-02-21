@@ -11,6 +11,7 @@ struct WebRequests {
     
     static var shared: WebRequests = WebRequests()
     
+    private let crednetialsEndpoint = "/credentials"
     private let productsEndpoint = "/products"
     private let personsEndpoint = "/persons"
     private let ordersEndpoint = "/orders"
@@ -127,6 +128,35 @@ struct WebRequests {
                     updateMethod: { entries in
                         PersistenceController.shared.updateCoreDataOrder(with: entries)
                     })
+            }
+        }
+        
+    }
+    
+    func postCredentials(
+        crednetials: OAuthCredentialsJSON,
+        updateNgrokEndpointUrl: Bool = true
+    ) {
+        
+        Task {
+            if updateNgrokEndpointUrl || ngrokEndpointUrl == "" {
+                WebRequests.shared.ngrokEndpointUrl = try await getNgrokEndpoint()
+            }
+            
+            do {
+                let data = try JSONEncoder().encode(crednetials)
+                let (_, res) = try await httpRequest(
+                    urlBase: WebRequests.shared.ngrokEndpointUrl + crednetialsEndpoint,
+                    httpMethod: "POST",
+                    headers: ["Content-Type": "application/json"],
+                    body: data
+                )
+                guard let httpResponse = res as? HTTPURLResponse else {
+                    print("Invalid response")
+                    return
+                }
+            } catch {
+                fatalError("Cannot post credentials")
             }
         }
         

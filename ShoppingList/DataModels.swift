@@ -14,20 +14,11 @@ struct CartEntryTemp : Identifiable {
     var quantity: Int
 }
 
-struct GoogleCredentialsJSON: Codable {
-    var userId: String
+struct OAuthCredentialsJSON: Codable {
     var email: String
-    var name: String
-    var givenName: String
-    var familyName: String
-    var grantedScopes: [String]
     var accessToken: String
-    var expirationDate: Date
 }
 
-struct GitHubCredentialJSON: Codable {
-    
-}
 
 struct LoginTemp {
     var username: String = ""

@@ -50,12 +50,4 @@ struct LoginView: View {
             }
         }
     }
-    
-   
-        
-}
-
-#Preview {
-    @Previewable @State var isLoggedIn = false
-    LoginView(isLoggedIn: $isLoggedIn)
 }
