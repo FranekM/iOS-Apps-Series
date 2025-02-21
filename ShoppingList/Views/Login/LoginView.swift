@@ -35,11 +35,6 @@ struct LoginView: View {
                         Label("Sign in", systemImage: "person")
                     }
                     .tag(Tab.signin)
-                OAuthView()
-                    .tabItem {
-                        Label("OAuth", systemImage: "mouse")
-                    }
-                    .tag(Tab.oauth)
             }
             if isLoading {
                 Color.black

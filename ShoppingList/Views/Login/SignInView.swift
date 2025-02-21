@@ -7,6 +7,9 @@
 
 import SwiftUI
 import OAuthSwift
+import GoogleSignIn
+import GoogleSignInSwift
+
 
 struct SignInView: View {
     
@@ -57,12 +60,61 @@ struct SignInView: View {
                 
                 Spacer()
                 ActionButton(text: "Sign In", action: signIn, bgColor: Color.green)
-                ActionButton(text: "Sign In with google", action: {}, bgColor: Color.clear, ndColor: .red, borderWidth: 2.0)
-                ActionButton(text: "Sign In with facebook", action: {}, bgColor: Color.clear, ndColor: .red, borderWidth: 2.0)
+                ActionButton(text: "Sign In with GitHub", action: handleSignInWithGitHub, bgColor: Color.clear, ndColor: .red, borderWidth: 2.0)
+                ActionButton(text: "Sign In with Google", action: handleSignInWithGoogle, bgColor: Color.clear, ndColor: .red, borderWidth: 2.0)
                 Spacer()
             }
         }
     }
+    
+    func handleSignInWithGitHub() {
+        let oauthswift = OAuth2Swift(
+            consumerKey: "Ov23liDnbqjBVQ8l58T9",
+            consumerSecret: "YOUR_GITHUB_CLIENT_SECRET", // for development only
+            authorizeUrl: "https://github.com/login/oauth/authorize",
+            accessTokenUrl: "https://github.com/login/oauth/access_token",
+            responseType: "code"
+        )
+        
+        _ = oauthswift.authorize(
+            withCallbackURL: URL(string: "shoppinglist://oauth-callback/github")!,
+            scope: "user,repo",
+            state: "OAUTH_STATE"){ result in
+                switch result {
+                case .success(let (credential, _, _)):
+                    print(credential.oauthToken)
+                    // Do your request
+                case .failure(let error):
+                    print(error.localizedDescription)
+                }
+            }
+    }
+    
+    func getRootViewController() -> UIViewController? {
+        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let window = windowScene.windows.first else {
+            return nil
+        }
+        return window.rootViewController
+    }
+    
+    func handleSignInWithGoogle() {
+        guard let rootViewController = getRootViewController() else {
+            print("Failed to get the root view controller")
+            return
+        }
+        
+        GIDSignIn.sharedInstance.signIn(withPresenting: rootViewController) { signInResult, error in
+            guard let result = signInResult else {
+                return
+            }
+            guard let profile = result.user.profile else {
+                return
+            }
+            
+        }
+    }
+
     
     private func signIn() {
         validateUsername()

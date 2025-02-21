@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		78D093572D67E70800BF7F8D /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 78D093562D67E70800BF7F8D /* GoogleSignIn */; };
+		78D093592D67E70800BF7F8D /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 78D093582D67E70800BF7F8D /* GoogleSignInSwift */; };
 		A81AD9E12D15E002002E0358 /* DataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A81AD9E02D15E002002E0358 /* DataModels.swift */; };
 		A848968A2D07A2A7008AA7B7 /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84896892D07A2A7008AA7B7 /* CartView.swift */; };
 		A848968C2D07A2EF008AA7B7 /* CategoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A848968B2D07A2EF008AA7B7 /* CategoryListView.swift */; };
@@ -115,6 +117,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				78D093572D67E70800BF7F8D /* GoogleSignIn in Frameworks */,
+				78D093592D67E70800BF7F8D /* GoogleSignInSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -265,6 +269,9 @@
 				Base,
 			);
 			mainGroup = A8A5AB522CF902B600A5ABC6;
+			packageReferences = (
+				78D093552D67E70800BF7F8D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
 			productRefGroup = A8A5AB5C2CF902B600A5ABC6 /* Products */;
 			projectDirPath = "";
 			projectReferences = (
@@ -576,6 +583,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		78D093552D67E70800BF7F8D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		78D093562D67E70800BF7F8D /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 78D093552D67E70800BF7F8D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		78D093582D67E70800BF7F8D /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 78D093552D67E70800BF7F8D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
 		A8A5AB692CF902B800A5ABC6 /* ShoppingList.xcdatamodeld */ = {

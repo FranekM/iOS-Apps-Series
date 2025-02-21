@@ -10,8 +10,23 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>ShoppingList</string>
+                <string>shoppinglist</string>
 			</array>
 		</dict>
 	</array>
+    
+    <key>GIDClientID</key>
+    <string>536099131987-13t7rgj8etjfdb6qheo4nte4sj68mpl4.apps.googleusercontent.com</string>
+    
+    <key>CFBundleURLTypes</key>
+    <array>
+      <dict>
+        <key>CFBundleURLSchemes</key>
+        <array>
+          <string>com.googleusercontent.apps.536099131987-13t7rgj8etjfdb6qheo4nte4sj68mpl4</string>
+        </array>
+      </dict>
+    </array>
+    
 </dict>
 </plist>
