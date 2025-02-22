@@ -13,53 +13,70 @@ struct ConfirmationView: View {
     
     @State private var customerName: String = ""
     @State private var showError: Bool = false
+    @State private var paymentCompleted: Bool = false
     
     var body: some View {
-        NavigationView {
-            Form {
-                Section(header: Text("Products")) {
-                    ForEach(cart.entries) { entry in
-                        HStack {
-                            Text(entry.product.name ?? "unknown product")
-                            Spacer()
-                            Text("x " + String(entry.quantity))
+        if !paymentCompleted {
+            NavigationView {
+                Form {
+                    Section(header: Text("Products")) {
+                        ForEach(cart.entries) { entry in
+                            HStack {
+                                Text(entry.product.name ?? "unknown product")
+                                Spacer()
+                                Text("x " + String(entry.quantity))
+                            }
                         }
                     }
-                }
-                Section(header: Text("Customer info")) {
-                    TextField("Name", text: $customerName)
-                        .onChange(of: customerName) { oldValue, newValue in
-                            showError = newValue.isEmpty
-                        }
-                    if showError {
-                        Text("Name is required")
-                            .foregroundColor(.red)
+                    
+                    Section(header: Text("Total price")) {
+                        Text(String(cart.getTotalPrice()))
                     }
-                }
-                Section {
-                    Button(action: {
+                    
+                    Section(header: Text("Customer info")) {
+                        TextField("Name", text: $customerName)
+                            .onChange(of: customerName) { oldValue, newValue in
+                                showError = newValue.isEmpty
+                            }
                         if customerName.isEmpty {
-                            showError = true
-                        } else {
-                            presentationMode.wrappedValue.dismiss()
-                            WebRequests.shared.postOrderFromCart(cartEntries: cart.entries, customerName: customerName)
-                            cart.entries.removeAll()
-                        }
-                    }) {
-                        Label("Order", systemImage: "cart")
-                    } .foregroundColor(.blue)
-                }
-            }   .navigationTitle("Order Confirmation")
-                .toolbar {
-                    ToolbarItem(placement: .navigationBarTrailing) {
-                        Button(action: {
-                            presentationMode.wrappedValue.dismiss()
-                        }) {
-                            Image(systemName: "xmark")
+                            Text("Name is required")
                                 .foregroundColor(.red)
                         }
                     }
-                }
+                    Section {
+                        
+                        if !customerName.isEmpty {
+                            NavigationLink(destination: PaymentView(customerName: $customerName, paymentCompleted: $paymentCompleted)) {
+                                Label("Order & Pay", systemImage: "cart")
+                            }
+                            .foregroundColor(.blue)
+                        } else {
+                            Button(action: {}) {
+                                Label("Order & Pay", systemImage: "cart")
+                            }
+                            .foregroundColor(.blue)
+                            .disabled(true)
+                        }
+                    }
+                }   .navigationTitle("Order Confirmation")
+                    .toolbar {
+                        ToolbarItem(placement: .navigationBarTrailing) {
+                            Button(action: {
+                                presentationMode.wrappedValue.dismiss()
+                            }) {
+                                Image(systemName: "xmark")
+                                    .foregroundColor(.red)
+                            }
+                        }
+                    }
+            }
+        } else {
+            Text("Payment completed. Thank you")
+            Button(action: {
+                presentationMode.wrappedValue.dismiss()
+            }){
+                Text("OK")
+            }
         }
     }
 }

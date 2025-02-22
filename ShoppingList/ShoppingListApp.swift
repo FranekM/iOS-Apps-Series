@@ -9,6 +9,7 @@ import SwiftUI
 import CoreData
 import OAuthSwift
 import GoogleSignIn
+import StripeCore
 
 @main
 struct ShoppingListApp: App {
@@ -23,7 +24,10 @@ struct ShoppingListApp: App {
             ContentView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
                 .onOpenURL { url in
-                    GIDSignIn.sharedInstance.handle(url)
+                    let stripeHandled = StripeAPI.handleURLCallback(with: url)
+                    if (!stripeHandled) {
+                        GIDSignIn.sharedInstance.handle(url)
+                    }
                 }
         }
     }

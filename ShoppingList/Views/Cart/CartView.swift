@@ -45,6 +45,9 @@ struct CartView: View {
                 }
             }
             
+            Text("Total price: " + String(cart.getTotalPrice()))
+                .padding()
+            
             HStack {
                 Spacer()
                 Button(action: { cart.entries.removeAll() }) {
@@ -57,10 +60,11 @@ struct CartView: View {
                 } .foregroundColor(.blue)
                     .padding()
                 Spacer()
-            }   .padding()
-                .sheet(isPresented: $isSheetPresent) {
-                    ConfirmationView()
-                }
+            }
+            .padding()
+            .sheet(isPresented: $isSheetPresent) {
+                ConfirmationView()
+            }
         }
     }
 }

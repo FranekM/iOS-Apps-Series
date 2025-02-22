@@ -7,6 +7,24 @@
 
 import Foundation
 
+struct PaymentTemp {
+    var cardNumber: String = ""
+    var expirationDate: String = ""
+    var cvv: String = ""
+    var amount: Int = 0
+}
+
+struct PaymentJSON : Codable {
+    var cardNumber: String
+    var expirationDate: String
+    var cvv: String
+    var amount: Int
+}
+
+struct PaymentStripeJSON : Codable {
+    var amount: Int = 0
+    var currency: String = "pln"
+}
 
 struct CartEntryTemp : Identifiable {
     var id = UUID()
@@ -40,6 +58,7 @@ struct ProductTemp : Identifiable {
     var id: UUID = UUID()
     var name: String = ""
     var desc: String = ""
+    var price: Float = 0.0
     var isAvailable: Bool = false
     var quantity: Int32 = 0
     var specifications: [SpecificationEntryTemp] = []
@@ -79,6 +98,7 @@ struct ProductJSON : Codable {
     var id: UUID
     var name: String
     var desc: String
+    var price: Float
     var isAvailable: Bool
     var quantity: Int32
     var specificationEntries: [SpecificationEntryJSON]

@@ -46,6 +46,7 @@ struct ProductDetailView: View {
             if (product.isAvailable) {
                 Text("Availeble: " + String(product.quantity) + " items")
                     .padding()
+                Text("Price: " + String(product.price) + "PLN")
                 HStack {
                     Stepper("\(selectedNumber)", value: $selectedNumber, in: 1...Int(product.quantity))
                         .frame(width: 130)

@@ -177,6 +177,7 @@ struct PersistenceController {
                 if let existingPorduct = productMap[product.id] {
                     existingPorduct.name = product.name
                     existingPorduct.desc = product.desc
+                    existingPorduct.price = product.price
                     existingPorduct.isAvailable = product.isAvailable
                     existingPorduct.quantity = product.quantity
                     existingPorduct.category = categoryForProduct[product.id]
@@ -189,6 +190,7 @@ struct PersistenceController {
                     newProduct.id = product.id
                     newProduct.name = product.name
                     newProduct.desc = product.desc
+                    newProduct.price = product.price
                     newProduct.isAvailable = product.isAvailable
                     newProduct.quantity = product.quantity
                     newProduct.category = categoryForProduct[product.id]

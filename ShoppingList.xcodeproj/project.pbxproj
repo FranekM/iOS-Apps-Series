@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		78D093572D67E70800BF7F8D /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 78D093562D67E70800BF7F8D /* GoogleSignIn */; };
 		78D093592D67E70800BF7F8D /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 78D093582D67E70800BF7F8D /* GoogleSignInSwift */; };
+		78D3C2322D693C4E001DA28C /* StripeSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D3C2312D693C38001DA28C /* StripeSetup.swift */; };
+		78D3C2352D693EF9001DA28C /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = 78D3C2342D693EF9001DA28C /* StripePaymentSheet */; };
+		78D3C2372D69446B001DA28C /* PaymentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D3C2362D694463001DA28C /* PaymentView.swift */; };
 		A81AD9E12D15E002002E0358 /* DataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A81AD9E02D15E002002E0358 /* DataModels.swift */; };
 		A848968A2D07A2A7008AA7B7 /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84896892D07A2A7008AA7B7 /* CartView.swift */; };
 		A848968C2D07A2EF008AA7B7 /* CategoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A848968B2D07A2EF008AA7B7 /* CategoryListView.swift */; };
@@ -89,6 +92,8 @@
 /* Begin PBXFileReference section */
 		7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = OAuthSwift.xcodeproj; path = ../OAuthSwift/OAuthSwift.xcodeproj; sourceTree = SOURCE_ROOT; };
 		78A626252D677A230038934F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		78D3C2312D693C38001DA28C /* StripeSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StripeSetup.swift; sourceTree = "<group>"; };
+		78D3C2362D694463001DA28C /* PaymentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentView.swift; sourceTree = "<group>"; };
 		A81AD9E02D15E002002E0358 /* DataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataModels.swift; sourceTree = "<group>"; };
 		A84896892D07A2A7008AA7B7 /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
 		A848968B2D07A2EF008AA7B7 /* CategoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryListView.swift; sourceTree = "<group>"; };
@@ -110,6 +115,7 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		784CE7452D63603000BF774D /* Login */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Login; sourceTree = "<group>"; };
+		78D3C2382D695D6B001DA28C /* Bought */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Bought; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -118,6 +124,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				78D093572D67E70800BF7F8D /* GoogleSignIn in Frameworks */,
+				78D3C2352D693EF9001DA28C /* StripePaymentSheet in Frameworks */,
 				78D093592D67E70800BF7F8D /* GoogleSignInSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -139,9 +146,17 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		78D3C2332D693EF9001DA28C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		A8961BD02D199CE300C39249 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				78D3C2382D695D6B001DA28C /* Bought */,
 				784CE7452D63603000BF774D /* Login */,
 				A8A5AB602CF902B600A5ABC6 /* ContentView.swift */,
 				A8961BD32D199D6400C39249 /* Orders */,
@@ -154,6 +169,8 @@
 		A8961BD12D199D4400C39249 /* Cart */ = {
 			isa = PBXGroup;
 			children = (
+				78D3C2362D694463001DA28C /* PaymentView.swift */,
+				78D3C2312D693C38001DA28C /* StripeSetup.swift */,
 				A84896892D07A2A7008AA7B7 /* CartView.swift */,
 				A84896912D07BCB3008AA7B7 /* ConfirmationView.swift */,
 			);
@@ -186,6 +203,7 @@
 				A8A5AB5D2CF902B600A5ABC6 /* ShoppingList */,
 				A8A5AB5C2CF902B600A5ABC6 /* Products */,
 				7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */,
+				78D3C2332D693EF9001DA28C /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -239,6 +257,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				784CE7452D63603000BF774D /* Login */,
+				78D3C2382D695D6B001DA28C /* Bought */,
 			);
 			name = ShoppingList;
 			productName = ShoppingList;
@@ -271,6 +290,7 @@
 			mainGroup = A8A5AB522CF902B600A5ABC6;
 			packageReferences = (
 				78D093552D67E70800BF7F8D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				78D3C2302D6936BA001DA28C /* XCRemoteSwiftPackageReference "stripe-ios-spm" */,
 			);
 			productRefGroup = A8A5AB5C2CF902B600A5ABC6 /* Products */;
 			projectDirPath = "";
@@ -356,10 +376,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				78D3C2322D693C4E001DA28C /* StripeSetup.swift in Sources */,
 				A848968A2D07A2A7008AA7B7 /* CartView.swift in Sources */,
 				A8C636052D1853FE007C9FE5 /* OrderDetailView.swift in Sources */,
 				A8496F682D18B24200FBD7E7 /* WebRequests.swift in Sources */,
 				A8A5AB682CF902B800A5ABC6 /* Persistence.swift in Sources */,
+				78D3C2372D69446B001DA28C /* PaymentView.swift in Sources */,
 				A848968C2D07A2EF008AA7B7 /* CategoryListView.swift in Sources */,
 				A81AD9E12D15E002002E0358 /* DataModels.swift in Sources */,
 				A8C636032D185225007C9FE5 /* OrderListView.swift in Sources */,
@@ -593,6 +615,14 @@
 				minimumVersion = 8.0.0;
 			};
 		};
+		78D3C2302D6936BA001DA28C /* XCRemoteSwiftPackageReference "stripe-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stripe/stripe-ios-spm";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 24.6.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -605,6 +635,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 78D093552D67E70800BF7F8D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
 			productName = GoogleSignInSwift;
+		};
+		78D3C2342D693EF9001DA28C /* StripePaymentSheet */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 78D3C2302D6936BA001DA28C /* XCRemoteSwiftPackageReference "stripe-ios-spm" */;
+			productName = StripePaymentSheet;
 		};
 /* End XCSwiftPackageProductDependency section */
 

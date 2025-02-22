@@ -49,8 +49,8 @@ struct OrderDetailView : View {
                         Text("Quantity: \(entry.quantity)")
                             .font(.subheadline)
                             .foregroundColor(.secondary)
+                        }
                     }
-                }
                 }
                 Section(header: Text("Status History")) {
                     ForEach(statuses) { status in

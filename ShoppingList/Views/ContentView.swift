@@ -10,12 +10,23 @@ import CoreData
 
 class CartSharedState: ObservableObject {
     @Published var entries: [CartEntryTemp] = []
+    
+    func getTotalPrice() -> Float {
+        return entries.reduce(0) { (result, cartEntry) -> Float in
+            return result + (cartEntry.product.price * Float(cartEntry.quantity))
+        }
+    }
+}
+
+class BoughtSharedState: ObservableObject {
+    @Published var entries: [CartEntryTemp] = []
 }
 
 struct ContentView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @StateObject private var cart = CartSharedState()
-    @State private var isLoggedIn: Bool = false
+    @StateObject private var bought = BoughtSharedState()
+    @State private var isLoggedIn: Bool = true
 
     var body: some View {
         if isLoggedIn {
@@ -28,17 +39,21 @@ struct ContentView: View {
                     .tabItem {
                         Label("Your cart", systemImage: "cart")
                     }
+                BoughtList()
+                    .tabItem {
+                        Label("Bounght items", systemImage: "checkmark.circle.fill")
+                    }
                 OrderListView()
                     .tabItem {
                         Label("Orders list", systemImage: "square.and.arrow.down.on.square")
                     }
             }
             .environmentObject(cart)
+            .environmentObject(bought)
         } else {
             LoginView(isLoggedIn: $isLoggedIn)
         }
     }
-    
 }
 
 //#Preview {

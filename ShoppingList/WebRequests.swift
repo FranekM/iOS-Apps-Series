@@ -12,6 +12,7 @@ struct WebRequests {
     static var shared: WebRequests = WebRequests()
     
     private let crednetialsEndpoint = "/credentials"
+    private let paymentMockEndpoint = "/payment-mock"
     private let productsEndpoint = "/products"
     private let personsEndpoint = "/persons"
     private let ordersEndpoint = "/orders"
@@ -22,7 +23,7 @@ struct WebRequests {
     
     private let debugResponseData: Bool = false
     
-    private var ngrokEndpointUrl: String = ""
+    public var ngrokEndpointUrl: String = ""
     
     private func httpRequest(
         urlBase: String,
@@ -131,6 +132,35 @@ struct WebRequests {
             }
         }
         
+    }
+    
+    func postPayment(
+        payment: PaymentJSON,
+        doAfter: @escaping () -> Void,
+        updateNgrokEndpointUrl: Bool = true
+    ){
+        Task {
+            if updateNgrokEndpointUrl || ngrokEndpointUrl == "" {
+                WebRequests.shared.ngrokEndpointUrl = try await getNgrokEndpoint()
+            }
+            
+            do {
+                let data = try JSONEncoder().encode(payment)
+                let (_, res) = try await httpRequest(
+                    urlBase: WebRequests.shared.ngrokEndpointUrl + paymentMockEndpoint,
+                    httpMethod: "POST",
+                    headers: ["Content-Type": "application/json"],
+                    body: data
+                )
+                guard let httpResponse = res as? HTTPURLResponse else {
+                    print("Invalid response")
+                    return
+                }
+                doAfter()
+            } catch {
+                fatalError("Cannot post credentials")
+            }
+        }
     }
     
     func postCredentials(
@@ -253,6 +283,7 @@ struct WebRequests {
             id: product.id,
             name: product.name,
             desc: product.desc,
+            price: product.price,
             isAvailable: product.isAvailable,
             quantity: product.quantity,
             specificationEntries: se
