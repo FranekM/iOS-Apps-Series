@@ -51,7 +51,7 @@ struct ContentView: View {
             .environmentObject(cart)
             .environmentObject(bought)
         } else {
-            LoginView(isLoggedIn: $isLoggedIn)
+            
         }
     }
 }

@@ -7,8 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		78D093572D67E70800BF7F8D /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 78D093562D67E70800BF7F8D /* GoogleSignIn */; };
-		78D093592D67E70800BF7F8D /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 78D093582D67E70800BF7F8D /* GoogleSignInSwift */; };
+		782819652D69CAEE007871D1 /* Stripe in Frameworks */ = {isa = PBXBuildFile; productRef = 782819642D69CAEE007871D1 /* Stripe */; };
+		782819672D69CAEF007871D1 /* StripeApplePay in Frameworks */ = {isa = PBXBuildFile; productRef = 782819662D69CAEF007871D1 /* StripeApplePay */; };
+		782819692D69CAEF007871D1 /* StripeCardScan in Frameworks */ = {isa = PBXBuildFile; productRef = 782819682D69CAEF007871D1 /* StripeCardScan */; };
+		7828196B2D69CAEF007871D1 /* StripeConnect in Frameworks */ = {isa = PBXBuildFile; productRef = 7828196A2D69CAEF007871D1 /* StripeConnect */; };
+		7828196D2D69CAEF007871D1 /* StripeFinancialConnections in Frameworks */ = {isa = PBXBuildFile; productRef = 7828196C2D69CAEF007871D1 /* StripeFinancialConnections */; };
+		783342922D6A17DD00BA3965 /* CardScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783342912D6A17CB00BA3965 /* CardScannerView.swift */; };
+		783342952D6A1A8500BA3965 /* BlinkCard in Frameworks */ = {isa = PBXBuildFile; productRef = 783342942D6A1A8500BA3965 /* BlinkCard */; };
 		78D3C2322D693C4E001DA28C /* StripeSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D3C2312D693C38001DA28C /* StripeSetup.swift */; };
 		78D3C2352D693EF9001DA28C /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = 78D3C2342D693EF9001DA28C /* StripePaymentSheet */; };
 		78D3C2372D69446B001DA28C /* PaymentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D3C2362D694463001DA28C /* PaymentView.swift */; };
@@ -31,6 +36,27 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		78281A992D69D5D0007871D1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 78281A922D69D5CF007871D1 /* CardScan.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 3B20ED9C2586539600CBF05E;
+			remoteInfo = CardScan;
+		};
+		78281A9B2D69D5D0007871D1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 78281A922D69D5CF007871D1 /* CardScan.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = F3FB366B2640BEC10010382C;
+			remoteInfo = CardScanTests;
+		};
+		78281A9D2D69D5E0007871D1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 78281A922D69D5CF007871D1 /* CardScan.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 3B20ED9B2586539600CBF05E;
+			remoteInfo = CardScan;
+		};
 		783555772D2FF35600B89D43 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */;
@@ -90,6 +116,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		78281A922D69D5CF007871D1 /* CardScan.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = CardScan.xcodeproj; path = "../cardscan-ios/CardScan/CardScan.xcodeproj"; sourceTree = SOURCE_ROOT; };
+		783342912D6A17CB00BA3965 /* CardScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardScannerView.swift; sourceTree = "<group>"; };
 		7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = OAuthSwift.xcodeproj; path = ../OAuthSwift/OAuthSwift.xcodeproj; sourceTree = SOURCE_ROOT; };
 		78A626252D677A230038934F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		78D3C2312D693C38001DA28C /* StripeSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StripeSetup.swift; sourceTree = "<group>"; };
@@ -114,7 +142,6 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		784CE7452D63603000BF774D /* Login */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Login; sourceTree = "<group>"; };
 		78D3C2382D695D6B001DA28C /* Bought */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Bought; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
@@ -123,15 +150,28 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				78D093572D67E70800BF7F8D /* GoogleSignIn in Frameworks */,
+				782819692D69CAEF007871D1 /* StripeCardScan in Frameworks */,
+				7828196D2D69CAEF007871D1 /* StripeFinancialConnections in Frameworks */,
+				782819672D69CAEF007871D1 /* StripeApplePay in Frameworks */,
+				7828196B2D69CAEF007871D1 /* StripeConnect in Frameworks */,
+				783342952D6A1A8500BA3965 /* BlinkCard in Frameworks */,
+				782819652D69CAEE007871D1 /* Stripe in Frameworks */,
 				78D3C2352D693EF9001DA28C /* StripePaymentSheet in Frameworks */,
-				78D093592D67E70800BF7F8D /* GoogleSignInSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		78281A952D69D5CF007871D1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				78281A9A2D69D5D0007871D1 /* CardScan.framework */,
+				78281A9C2D69D5D0007871D1 /* CardScanTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		7835556E2D2FF35600B89D43 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -157,7 +197,6 @@
 			isa = PBXGroup;
 			children = (
 				78D3C2382D695D6B001DA28C /* Bought */,
-				784CE7452D63603000BF774D /* Login */,
 				A8A5AB602CF902B600A5ABC6 /* ContentView.swift */,
 				A8961BD32D199D6400C39249 /* Orders */,
 				A8961BD22D199D5500C39249 /* Search */,
@@ -169,6 +208,7 @@
 		A8961BD12D199D4400C39249 /* Cart */ = {
 			isa = PBXGroup;
 			children = (
+				783342912D6A17CB00BA3965 /* CardScannerView.swift */,
 				78D3C2362D694463001DA28C /* PaymentView.swift */,
 				78D3C2312D693C38001DA28C /* StripeSetup.swift */,
 				A84896892D07A2A7008AA7B7 /* CartView.swift */,
@@ -204,6 +244,7 @@
 				A8A5AB5C2CF902B600A5ABC6 /* Products */,
 				7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */,
 				78D3C2332D693EF9001DA28C /* Frameworks */,
+				78281A922D69D5CF007871D1 /* CardScan.xcodeproj */,
 			);
 			sourceTree = "<group>";
 		};
@@ -253,10 +294,10 @@
 			buildRules = (
 			);
 			dependencies = (
+				78281A9E2D69D5E0007871D1 /* PBXTargetDependency */,
 				7882A7802D67BCE200A52602 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				784CE7452D63603000BF774D /* Login */,
 				78D3C2382D695D6B001DA28C /* Bought */,
 			);
 			name = ShoppingList;
@@ -286,15 +327,33 @@
 			knownRegions = (
 				en,
 				Base,
+				de,
+				he,
+				ar,
+				"zh-Hans",
+				ja,
+				es,
+				ko,
+				"zh-Hant",
+				"pt-BR",
+				ru,
+				fr,
+				id,
+				"pt-PT",
+				hi,
 			);
 			mainGroup = A8A5AB522CF902B600A5ABC6;
 			packageReferences = (
-				78D093552D67E70800BF7F8D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
-				78D3C2302D6936BA001DA28C /* XCRemoteSwiftPackageReference "stripe-ios-spm" */,
+				782819632D69CAEE007871D1 /* XCRemoteSwiftPackageReference "stripe-ios-spm" */,
+				783342932D6A1A8500BA3965 /* XCRemoteSwiftPackageReference "blinkcard-swift-package" */,
 			);
 			productRefGroup = A8A5AB5C2CF902B600A5ABC6 /* Products */;
 			projectDirPath = "";
 			projectReferences = (
+				{
+					ProductGroup = 78281A952D69D5CF007871D1 /* Products */;
+					ProjectRef = 78281A922D69D5CF007871D1 /* CardScan.xcodeproj */;
+				},
 				{
 					ProductGroup = 7835556E2D2FF35600B89D43 /* Products */;
 					ProjectRef = 7835556B2D2FF35600B89D43 /* OAuthSwift.xcodeproj */;
@@ -308,6 +367,20 @@
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
+		78281A9A2D69D5D0007871D1 /* CardScan.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = CardScan.framework;
+			remoteRef = 78281A992D69D5D0007871D1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		78281A9C2D69D5D0007871D1 /* CardScanTests.xctest */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = CardScanTests.xctest;
+			remoteRef = 78281A9B2D69D5D0007871D1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 		783555782D2FF35600B89D43 /* OAuthSwift.framework */ = {
 			isa = PBXReferenceProxy;
 			fileType = wrapper.framework;
@@ -382,6 +455,7 @@
 				A8496F682D18B24200FBD7E7 /* WebRequests.swift in Sources */,
 				A8A5AB682CF902B800A5ABC6 /* Persistence.swift in Sources */,
 				78D3C2372D69446B001DA28C /* PaymentView.swift in Sources */,
+				783342922D6A17DD00BA3965 /* CardScannerView.swift in Sources */,
 				A848968C2D07A2EF008AA7B7 /* CategoryListView.swift in Sources */,
 				A81AD9E12D15E002002E0358 /* DataModels.swift in Sources */,
 				A8C636032D185225007C9FE5 /* OrderListView.swift in Sources */,
@@ -398,6 +472,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		78281A9E2D69D5E0007871D1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = CardScan;
+			targetProxy = 78281A9D2D69D5E0007871D1 /* PBXContainerItemProxy */;
+		};
 		7882A7802D67BCE200A52602 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = OAuthSwift;
@@ -607,12 +686,20 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		78D093552D67E70800BF7F8D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+		782819632D69CAEE007871D1 /* XCRemoteSwiftPackageReference "stripe-ios-spm" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			repositoryURL = "https://github.com/stripe/stripe-ios-spm";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 8.0.0;
+				minimumVersion = 24.6.0;
+			};
+		};
+		783342932D6A1A8500BA3965 /* XCRemoteSwiftPackageReference "blinkcard-swift-package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/blinkcard/blinkcard-swift-package";
+			requirement = {
+				branch = main;
+				kind = branch;
 			};
 		};
 		78D3C2302D6936BA001DA28C /* XCRemoteSwiftPackageReference "stripe-ios-spm" */ = {
@@ -626,15 +713,35 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		78D093562D67E70800BF7F8D /* GoogleSignIn */ = {
+		782819642D69CAEE007871D1 /* Stripe */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 78D093552D67E70800BF7F8D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
-			productName = GoogleSignIn;
+			package = 782819632D69CAEE007871D1 /* XCRemoteSwiftPackageReference "stripe-ios-spm" */;
+			productName = Stripe;
 		};
-		78D093582D67E70800BF7F8D /* GoogleSignInSwift */ = {
+		782819662D69CAEF007871D1 /* StripeApplePay */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 78D093552D67E70800BF7F8D /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
-			productName = GoogleSignInSwift;
+			package = 782819632D69CAEE007871D1 /* XCRemoteSwiftPackageReference "stripe-ios-spm" */;
+			productName = StripeApplePay;
+		};
+		782819682D69CAEF007871D1 /* StripeCardScan */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 782819632D69CAEE007871D1 /* XCRemoteSwiftPackageReference "stripe-ios-spm" */;
+			productName = StripeCardScan;
+		};
+		7828196A2D69CAEF007871D1 /* StripeConnect */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 782819632D69CAEE007871D1 /* XCRemoteSwiftPackageReference "stripe-ios-spm" */;
+			productName = StripeConnect;
+		};
+		7828196C2D69CAEF007871D1 /* StripeFinancialConnections */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 782819632D69CAEE007871D1 /* XCRemoteSwiftPackageReference "stripe-ios-spm" */;
+			productName = StripeFinancialConnections;
+		};
+		783342942D6A1A8500BA3965 /* BlinkCard */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 783342932D6A1A8500BA3965 /* XCRemoteSwiftPackageReference "blinkcard-swift-package" */;
+			productName = BlinkCard;
 		};
 		78D3C2342D693EF9001DA28C /* StripePaymentSheet */ = {
 			isa = XCSwiftPackageProductDependency;

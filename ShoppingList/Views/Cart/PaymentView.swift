@@ -1,4 +1,6 @@
+
 import SwiftUI
+import CardScan
 import StripePaymentSheet
 
 struct PaymentView: View {
@@ -8,6 +10,7 @@ struct PaymentView: View {
     @ObservedObject var model = MyBackendModel()
     
     @State private var payment = PaymentTemp()
+    @State private var showingScanner: Bool = false
     
     @Binding var customerName: String
     @Binding var paymentCompleted: Bool
@@ -27,6 +30,12 @@ struct PaymentView: View {
                 
                 SecureField("CVV", text: $payment.cvv)
                     .keyboardType(.numberPad)
+                
+                Button(action: {
+                    showingScanner = true
+                }) {
+                    Text("Scan Card")
+                }
             }
             
             Section {
@@ -61,17 +70,21 @@ struct PaymentView: View {
                 }
             }
         }
-        .onAppear { model.preparePaymentSheet(amount: Int(cart.getTotalPrice() * 100)) }
+        .onAppear {
+            model.preparePaymentSheet(amount: Int(cart.getTotalPrice() * 100))
+        }
+        .sheet(isPresented: $showingScanner) {
+            CardScannerView(
+                cardNumber: $payment.cardNumber,
+                expirationDate: $payment.expirationDate,
+                cvv: $payment.cvv
+            )
+        }
     }
 
     func paymentWithStripe(paymentResult: PaymentSheetResult) {
         if case .completed = paymentResult {
-            WebRequests.shared.postOrderFromCart(cartEntries: cart.entries, customerName: customerName)
-            for e in cart.entries {
-                bought.entries.append(e)
-            }
-            cart.entries.removeAll()
-            paymentCompleted = true
+            doAfterPaymentComplete()
         }
     }
     
@@ -86,17 +99,21 @@ struct PaymentView: View {
             cvv: payment.cvv,
             amount: Int(cart.getTotalPrice() * 100)
         )
-        WebRequests.shared.postPayment(payment: paymentJSON, doAfter: {
-            WebRequests.shared.postOrderFromCart(cartEntries: cart.entries, customerName: customerName)
-            for e in cart.entries {
-                bought.entries.append(e)
-            }
-            cart.entries.removeAll()
-            paymentCompleted = true
-        })
+        WebRequests.shared.postPayment(payment: paymentJSON, doAfter: doAfterPaymentComplete)
         print("Payment submitted: \(payment)")
     }
+    
+    func doAfterPaymentComplete() {
+        WebRequests.shared.postOrderFromCart(cartEntries: cart.entries, customerName: customerName)
+        for e in cart.entries {
+            bought.entries.append(e)
+        }
+        cart.entries.removeAll()
+        paymentCompleted = true
+    }
 }
+
+
 
 //struct PaymentFormView_Previews: PreviewProvider {
 //    static var previews: some View {

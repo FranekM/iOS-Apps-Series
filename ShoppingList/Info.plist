@@ -18,8 +18,8 @@
     
     <key>GIDClientID</key>
     <string>536099131987-13t7rgj8etjfdb6qheo4nte4sj68mpl4.apps.googleusercontent.com</string>
-    
-
+    <key>NSCameraUsageDescription</key>
+    <string>We need access to your camera to scan credit cards.</string>
     
 </dict>
 </plist>

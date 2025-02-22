@@ -8,16 +8,13 @@
 import SwiftUI
 import CoreData
 import OAuthSwift
-import GoogleSignIn
 import StripeCore
+import BlinkCard
 
 @main
 struct ShoppingListApp: App {
     let persistenceController = PersistenceController.shared
     let webRequests = WebRequests.shared
-    
-    @UIApplicationDelegateAdaptor(AppDelegate.self)
-    var delegate
     
     var body: some Scene {
         WindowGroup {
@@ -26,7 +23,7 @@ struct ShoppingListApp: App {
                 .onOpenURL { url in
                     let stripeHandled = StripeAPI.handleURLCallback(with: url)
                     if (!stripeHandled) {
-                        GIDSignIn.sharedInstance.handle(url)
+                        // next
                     }
                 }
         }
@@ -34,40 +31,9 @@ struct ShoppingListApp: App {
     
     init() {
         webRequests.downloadAndSave()
-    }
-    
-}
- 
-class AppDelegate: NSObject, UIApplicationDelegate {
-    
-    func application(
-        _ app: UIApplication,
-        open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]
-    ) -> Bool {
-        var handled: Bool
         
-        print("Recived url \(url)")
-        
-        if url.host == "oauth-callback" {
-            OAuthSwift.handle(url: url)
-            return true
-        }
-        
-        handled = GIDSignIn.sharedInstance.handle(url)
-        if handled {
-            return true
-        }
-        
-        return false
-    }
-    
-    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-        guard let url = URLContexts.first?.url else {
-            return
-        }
-        if url.host == "oauth-callback" {
-            OAuthSwift.handle(url: url)
-        }
+        MBCMicroblinkSDK.shared().setLicenseKey("YOUR_MICROBLINK_LICENSE_KEY", errorCallback: { _ in print("BlinkCard error")} )
+
     }
     
 }
