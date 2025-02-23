@@ -4,7 +4,9 @@ const express = require('express');
 const cron = require('node-cron');
 const bodyParser = require('body-parser');
 
+const restPayment = require('./rest-payment');
 const restProducts = require('./rest-products');
+const restPersons = require('./rest-persons');
 const restOrders = require('./rest-orders');
 
 const app = express();
@@ -25,12 +27,18 @@ app.get('/orders', restOrders.getAllOrders);
 
 
 // HTTP POST
+app.post('/payment-sheet', restPayment.postPaymentSheet);
+app.post('/payment-mock', restPayment.postPaymentMock);
+app.post('/credentials', restPersons.postCredentials);
 app.post('/products', restProducts.postProduct);
+app.post('/persons', restPersons.postPerson);
 app.post('/orders', restOrders.postOrder);
+app.post("/login", restPersons.postLogin);
 
 
 // cron job running every 5 minutes
-cron.schedule('*/1 * * * *', restOrders.updateOrdersStatuses);
+// cron.schedule('*/1 * * * *', restOrders.updateOrdersStatuses);
+// cron.schedule('*/1 * * * *', restProducts.updatePrices);
 
 
 // Create and start the HTTPS server

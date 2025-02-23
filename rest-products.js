@@ -1,6 +1,26 @@
 const fs = require('fs');
 
-const jsonFile = './json/data2.json';
+const jsonFile = './json/data4.json';
+
+// function updatePrices() {
+//     fs.readFile(jsonFile, 'utf8', (err, data) => {
+//         let products = JSON.parse(data)
+//         if (products) {
+//             products.forEach((category) => {
+//                 category.products.forEach((product) => {
+//                     product.price = Math.floor((Math.random() * 150 + 50) * 100) / 100 
+//                 });
+//             });
+//         }
+//         fs.writeFile('./json/data4.json', JSON.stringify(products, null, 4), (err) => {
+//             if (err) {
+//                 console.error('Error writing JSON file:', err);
+//                 return;
+//             }
+//             console.log("done")
+//         });
+//     });
+// }
 
 function getAllProducts(req, res) {
     console.log(`${new Date().toLocaleString()}: /products GET request from ${req.ip}`);
@@ -67,6 +87,7 @@ function postProduct(req, res) {
 }
 
 module.exports = {
+    // updatePrices,
     getAllProducts,
     postProduct
 };
