@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
-    <device id="retina6_72" orientation="portrait" appearance="light"/>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -11,28 +11,27 @@
         <!--View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="Calc" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="ViewController" id="BYZ-38-t0r" customClass="ViewController" customModule="Calc" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="430" height="932"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Y8q-NW-fZz">
-                                <rect key="frame" x="35" y="159" width="360" height="639"/>
+                                <rect key="frame" x="35" y="159" width="323" height="559"/>
                                 <subviews>
                                     <textField opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="..." textAlignment="right" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="2b6-3P-X9l">
-                                        <rect key="frame" x="0.0" y="0.0" width="360" height="183"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="323" height="103"/>
                                         <accessibility key="accessibilityConfiguration">
                                             <accessibilityTraits key="traits" notEnabled="YES"/>
                                         </accessibility>
-                                        <nil key="textColor"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="30"/>
                                         <textInputTraits key="textInputTraits" autocorrectionType="no"/>
                                     </textField>
                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="wZm-qw-xoX">
-                                        <rect key="frame" x="0.0" y="193" width="360" height="66"/>
+                                        <rect key="frame" x="0.0" y="113" width="323" height="66"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1N4-zp-Z2l">
-                                                <rect key="frame" x="0.0" y="0.0" width="82.666666666666671" height="66"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="73.333333333333329" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="e" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -42,7 +41,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ksb-7y-DSS">
-                                                <rect key="frame" x="92.666666666666686" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="83.333333333333343" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="π" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -52,7 +51,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1pN-S3-YQD">
-                                                <rect key="frame" x="185" y="0.0" width="82.666666666666686" height="66"/>
+                                                <rect key="frame" x="166.66666666666666" y="0.0" width="73" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="⌫" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -62,7 +61,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PCK-6V-vc9">
-                                                <rect key="frame" x="277.66666666666669" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="249.66666666666671" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="C" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -74,10 +73,10 @@
                                         </subviews>
                                     </stackView>
                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="LeU-1b-nJ2">
-                                        <rect key="frame" x="0.0" y="269" width="360" height="66"/>
+                                        <rect key="frame" x="0.0" y="189" width="323" height="66"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XwC-56-0PD">
-                                                <rect key="frame" x="0.0" y="0.0" width="82.666666666666671" height="66"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="73.333333333333329" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="%" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -87,7 +86,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aIo-LU-WUC">
-                                                <rect key="frame" x="92.666666666666686" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="83.333333333333343" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="^" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -97,7 +96,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hta-1m-Dn2">
-                                                <rect key="frame" x="185" y="0.0" width="82.666666666666686" height="66"/>
+                                                <rect key="frame" x="166.66666666666666" y="0.0" width="73" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="ln" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -107,7 +106,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wpF-c5-XmY">
-                                                <rect key="frame" x="277.66666666666669" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="249.66666666666671" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="+" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -119,10 +118,10 @@
                                         </subviews>
                                     </stackView>
                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="sr6-EP-eY2">
-                                        <rect key="frame" x="0.0" y="345" width="360" height="66"/>
+                                        <rect key="frame" x="0.0" y="265" width="323" height="66"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nN9-PE-xcn">
-                                                <rect key="frame" x="0.0" y="0.0" width="82.666666666666671" height="66"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="73.333333333333329" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="gray" title="7" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -132,7 +131,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ni5-AL-N1G">
-                                                <rect key="frame" x="92.666666666666686" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="83.333333333333343" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="gray" title="8" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -142,7 +141,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MvF-YV-7Ra">
-                                                <rect key="frame" x="185" y="0.0" width="82.666666666666686" height="66"/>
+                                                <rect key="frame" x="166.66666666666666" y="0.0" width="73" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="gray" title="9" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -152,7 +151,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4JY-XV-he3">
-                                                <rect key="frame" x="277.66666666666669" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="249.66666666666671" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="-" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -164,10 +163,10 @@
                                         </subviews>
                                     </stackView>
                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="dax-D1-m1v">
-                                        <rect key="frame" x="0.0" y="421" width="360" height="66"/>
+                                        <rect key="frame" x="0.0" y="341" width="323" height="66"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="LlA-ru-6Tr">
-                                                <rect key="frame" x="0.0" y="0.0" width="82.666666666666671" height="66"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="73.333333333333329" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="gray" title="4" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -177,7 +176,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wof-wM-uIU">
-                                                <rect key="frame" x="92.666666666666686" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="83.333333333333343" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="gray" title="5" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -187,7 +186,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7us-NC-AVk">
-                                                <rect key="frame" x="185" y="0.0" width="82.666666666666686" height="66"/>
+                                                <rect key="frame" x="166.66666666666666" y="0.0" width="73" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="gray" title="6" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -197,7 +196,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2iG-iq-0Ga">
-                                                <rect key="frame" x="277.66666666666669" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="249.66666666666671" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="×" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -209,10 +208,10 @@
                                         </subviews>
                                     </stackView>
                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="5PC-b0-ycm">
-                                        <rect key="frame" x="0.0" y="497" width="360" height="66"/>
+                                        <rect key="frame" x="0.0" y="417" width="323" height="66"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ux8-Ba-sfr">
-                                                <rect key="frame" x="0.0" y="0.0" width="82.666666666666671" height="66"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="73.333333333333329" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="gray" title="1" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -222,7 +221,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="646-0k-kAW">
-                                                <rect key="frame" x="92.666666666666686" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="83.333333333333343" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="gray" title="2" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -232,7 +231,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0ZQ-Ft-oUd">
-                                                <rect key="frame" x="185" y="0.0" width="82.666666666666686" height="66"/>
+                                                <rect key="frame" x="166.66666666666666" y="0.0" width="73" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="gray" title="3" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -242,7 +241,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="K1N-y5-QPy">
-                                                <rect key="frame" x="277.66666666666669" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="249.66666666666671" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="÷">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -254,10 +253,10 @@
                                         </subviews>
                                     </stackView>
                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="uhe-Vp-aBy">
-                                        <rect key="frame" x="0.0" y="573" width="360" height="66"/>
+                                        <rect key="frame" x="0.0" y="493" width="323" height="66"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Vlv-dq-y1p">
-                                                <rect key="frame" x="0.0" y="0.0" width="82.666666666666671" height="66"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="73.333333333333329" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="±" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -267,7 +266,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vJ1-Ub-5zN">
-                                                <rect key="frame" x="92.666666666666686" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="83.333333333333343" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="gray" title="0" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -277,7 +276,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4VW-ga-6gl">
-                                                <rect key="frame" x="185" y="0.0" width="82.666666666666686" height="66"/>
+                                                <rect key="frame" x="166.66666666666666" y="0.0" width="73" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" title="." buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
@@ -287,7 +286,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cyb-wG-vwc">
-                                                <rect key="frame" x="277.66666666666669" y="0.0" width="82.333333333333314" height="66"/>
+                                                <rect key="frame" x="249.66666666666671" y="0.0" width="73.333333333333343" height="66"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="filled" title="=" buttonSize="large">
                                                     <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
