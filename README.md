@@ -2,6 +2,8 @@
 
 This repository contains a series of iOS applications written in Swift (UIKit). Each task lives in its own branch. Some of the branches build on one another and together form an online store project with an admin panel (an iOS app plus a Node.js server).
 
+This is a university project.
+
 ## Branch Overview
 
 | Branch | Scope | Relationship |
@@ -89,3 +91,7 @@ Integration with the Stripe payment system.
 Unit tests for the calculator from `task_1_calc`.
 
 - Dedicated XCTest target covering the calculator logic
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
