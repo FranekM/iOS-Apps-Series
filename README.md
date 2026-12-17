@@ -30,6 +30,7 @@ The code contains placeholders instead of real keys. To run the apps or the serv
 | `YOUR_NGROK_API_KEY` | `taks_4_network`, `task_5_oauth`, `task_6_stripe` | `ShoppingList/WebRequests.swift` | ngrok dashboard → API keys. The app uses it to look up the server's current ngrok address. |
 | `YOUR_GITHUB_CLIENT_SECRET` | `task_5_oauth` | `ShoppingList/Views/Login/SignInView.swift` | Register your own OAuth app in GitHub → Settings → Developer settings → OAuth Apps, with the callback URL `com.shopping-list.apps://oauth-callback/github`. Put its client ID in `consumerKey` and its client secret here. |
 | Google client ID (`GIDClientID`) | `task_5_oauth`, `task_6_stripe` | `ShoppingList/Info.plist` | Google Cloud Console → APIs & Services → Credentials → OAuth client ID (iOS). Replace both the `GIDClientID` value and the matching URL scheme. |
+| `YOUR_MICROBLINK_LICENSE_KEY` | `task_6_stripe` | `ShoppingList/ShoppingListApp.swift` | Microblink developer dashboard → BlinkCard license key (a free trial works). It must be issued for the app's bundle ID, `uj.ShoppingList`, or for your own if you change it. Used for scanning payment cards. |
 
 Publishable keys and client IDs (Stripe `pk_…`, Google and GitHub client IDs) are not secret. Secret keys, client secrets, API keys and access tokens are.
 
