@@ -1,0 +1,11 @@
+[
+    {
+        "email": "user@example.com",
+        "name": "Jan",
+        "lastName": "Kowalski",
+        "password": "ChangeMe1!",
+        "agreement1": true,
+        "agreement2": true,
+        "id": "00000000-0000-0000-0000-000000000000"
+    }
+]

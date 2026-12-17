@@ -1,2 +1,7 @@
 node_modules/
 .env
+
+# Local data and secrets (copy the *.example files, see README on main)
+json/persons.json
+json/credentials.json
+cert/
