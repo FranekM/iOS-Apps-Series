@@ -17,6 +17,24 @@ This is a university project.
 | `task_6_stripe` | Stripe payments (mock) | Extends the previous branches |
 | `task_7_tests_calc` | Calculator unit tests | Extends `task_1_calc` |
 
+## API Keys and Secrets
+
+> [!WARNING]
+> **Never commit, push or publish real API keys, secrets or access tokens**, not even to a private repository, and not "just for development". Anything pushed to GitHub stays in the history and can leak when the repository is made public, forked or cloned. If a key was ever pushed, revoke it in the provider's dashboard immediately: deleting the file or commit is not enough.
+
+The code contains placeholders instead of real keys. To run the apps or the server, put in your own keys **locally only**, and keep them out of commits: check `git diff` before every commit, and keep key files git-ignored.
+
+| Placeholder | Branches | File | Where to get it |
+|---|---|---|---|
+| `YOUR_STRIPE_SECRET_KEY` | `task_4_network_server` | `rest-payment.js` | Stripe dashboard → Developers → API keys (use a **test-mode** `sk_test_…` key). Replace `publishableKey` in the same file with the matching `pk_test_…` key. |
+| `YOUR_NGROK_API_KEY` | `taks_4_network`, `task_5_oauth`, `task_6_stripe` | `ShoppingList/WebRequests.swift` | ngrok dashboard → API keys. The app uses it to look up the server's current ngrok address. |
+| `YOUR_GITHUB_CLIENT_SECRET` | `task_5_oauth` | `ShoppingList/Views/Login/SignInView.swift` | Register your own OAuth app in GitHub → Settings → Developer settings → OAuth Apps, with the callback URL `com.shopping-list.apps://oauth-callback/github`. Put its client ID in `consumerKey` and its client secret here. |
+| Google client ID (`GIDClientID`) | `task_5_oauth`, `task_6_stripe` | `ShoppingList/Info.plist` | Google Cloud Console → APIs & Services → Credentials → OAuth client ID (iOS). Replace both the `GIDClientID` value and the matching URL scheme. |
+
+Publishable keys and client IDs (Stripe `pk_…`, Google and GitHub client IDs) are not secret. Secret keys, client secrets, API keys and access tokens are.
+
+The server's user data (`json/persons.json`, `json/credentials.json`) and TLS keys (`cert/`) also hold secrets. They are git-ignored: create them from the instructions in [Running the server](#running-the-server).
+
 
 ---
 
@@ -57,6 +75,43 @@ API features:
 - View orders
 - Fetch the offer (product list)
 - Add new products
+
+### Running the server
+
+Requires Node.js and npm. On the `task_4_network_server` branch:
+
+1. Install the dependencies:
+
+   ```sh
+   npm install
+   ```
+
+2. Create the user data files from the examples. The server reads and writes them, and they are git-ignored:
+
+   ```sh
+   cp json/persons.json.example json/persons.json
+   cp json/credentials.json.example json/credentials.json
+   ```
+
+   To start with no users, put `[]` in both files instead.
+
+3. Create a self-signed TLS certificate in `cert/` (also git-ignored). The server only runs over HTTPS:
+
+   ```sh
+   mkdir -p cert
+   openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
+     -keyout cert/key.pem -out cert/cert.pem -subj "/CN=localhost"
+   ```
+
+4. For payments (`task_6_stripe`), replace `YOUR_STRIPE_SECRET_KEY` in `rest-payment.js` with your own Stripe test-mode secret key, and `publishableKey` with the matching publishable key. **Never commit or push the real key**; see [API Keys and Secrets](#api-keys-and-secrets).
+
+5. Start the server:
+
+   ```sh
+   node server.js
+   ```
+
+   It listens on `https://localhost:8080`.
 
 ## taks_4_network: App Connected to the Server
 
